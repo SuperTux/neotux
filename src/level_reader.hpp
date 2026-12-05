@@ -26,9 +26,8 @@ public:
 	LevelReader();
 	~LevelReader() = default;
 
-	Level *open(const std::string &filename);
+	Level* open(const std::string &filename);
 	void close();
-
 private:
 	SexpParser m_parser;
 };

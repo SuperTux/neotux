@@ -17,12 +17,11 @@
 #ifndef SUPERTUX_SRC_OBJECT_PLAYER_HPP
 #define SUPERTUX_SRC_OBJECT_PLAYER_HPP
 
-#include <cstdint>
-
 #include "object/moving_object.hpp"
 #include "object/moving_sprite.hpp"
 #include "object/object_state.hpp"
 #include "timer.hpp"
+#include <cstdint>
 
 enum PlayerState : uint8_t
 {
@@ -58,7 +57,6 @@ public:
 	void grow(int amt = 1);
 	void damage(bool kill = false);
 	bool is_dead() const;
-
 public:
 	std::string get_size_str();
 	int m_powerup_state;

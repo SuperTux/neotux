@@ -27,7 +27,7 @@ public:
 	virtual ~RetroBrick() = default;
 
 	static std::string_view class_id() { return "retro-brick"; }
-	static GameObject *construct(SexpElt elt);
+	static GameObject* construct(SexpElt elt);
 
 	void update(Sector &sector, Tilemap &tilemap) override;
 	void draw() override;

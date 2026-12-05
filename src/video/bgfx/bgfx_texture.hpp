@@ -24,7 +24,7 @@ class BGFXTexture : public Texture
 	BGFXTexture();
 	virtual ~BGFXTexture() = default;
 
-	void load_file(const std::string &filename);
+	void load_file(const std::string& filename);
 };
 
 #endif

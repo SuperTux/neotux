@@ -16,13 +16,12 @@
 
 #include "timer.hpp"
 
-Timer::Timer(duration_t ms, int loops /*= 1*/)
-    : m_loops(loops)
-    , m_iterations(0)
-    , m_duration(ms / (g_settings ? g_settings->speed : 1))
-    , m_last_time(0)
-{
-}
+Timer::Timer(duration_t ms, int loops /*= 1*/) :
+	m_loops(loops),
+	m_iterations(0),
+	m_duration(ms / (g_settings ? g_settings->speed : 1)),
+	m_last_time(0)
+{}
 
 void
 Timer::set_duration(duration_t ms)
@@ -44,7 +43,7 @@ Timer::get_percentage() const
 	if (m_iterations >= m_loops)
 		return 100.0;
 	else
-		return ((double) (SDL_GetTicks() - m_last_time) / (double) m_duration) * 100;
+		return ((double)(SDL_GetTicks() - m_last_time) / (double)m_duration) * 100;
 }
 
 unsigned
@@ -73,5 +72,5 @@ void
 Timer::reset()
 {
 	m_iterations = 0;
-	m_last_time  = SDL_GetTicks();
+	m_last_time = SDL_GetTicks();
 }

@@ -20,8 +20,6 @@
 #include <SDL3_mixer/SDL_mixer.h>
 
 #include <memory>
-#include <string>
-#include <unordered_map>
 #include <vector>
 
 #include "audio/sound_manager.hpp"

@@ -14,26 +14,24 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "moving_object.hpp"
-
-#include <iostream>
-
 #include "collision.hpp"
 #include "collision_system.hpp"
 #include "game.hpp"
+#include "moving_object.hpp"
 #include "object/player.hpp"
 #include "sector.hpp"
 #include "tilemap.hpp"
 #include "video/video_system.hpp"
+#include <iostream>
 
-MovingObject::MovingObject(Rectf rect, Rectf colbox, std::string_view name)
-    : GameObject(name)
-    , m_rect(std::move(rect))
-    , m_colbox(std::move(colbox))
-    , m_grounded(false)
-    , m_physics()
-    , m_collidable(true)
-    , m_tilelike(false)
+MovingObject::MovingObject(Rectf rect, Rectf colbox, std::string_view name) :
+	GameObject(name),
+	m_rect(std::move(rect)),
+	m_colbox(std::move(colbox)),
+	m_grounded(false),
+	m_physics(),
+	m_collidable(true),
+	m_tilelike(false)
 {
 	m_slope_normals.reserve(4);
 }
@@ -72,15 +70,17 @@ MovingObject::parse_sexp(SexpElt elt)
 Rectf
 MovingObject::get_colbox() const
 {
-	Rectf res{ m_rect.left + m_colbox.left, m_rect.top + m_colbox.top,
-		       m_rect.left + m_colbox.left + m_colbox.right,
-		       m_rect.top + m_colbox.top + m_colbox.bottom };
+	Rectf res{
+		m_rect.left + m_colbox.left,
+		m_rect.top + m_colbox.top,
+		m_rect.left + m_colbox.left + m_colbox.right,
+		m_rect.top + m_colbox.top + m_colbox.bottom
+	};
 	return res;
 }
 
 Collision::CollideInfo<float>
-MovingObject::do_collision(Rectf rect, bool do_real_collision_stuff,
-                           std::optional<Rectf> custom_colbox)
+MovingObject::do_collision(Rectf rect, bool do_real_collision_stuff, std::optional<Rectf> custom_colbox)
 {
 	auto collide = Collision::aabb(custom_colbox ? *custom_colbox : get_colbox(), rect);
 	if (collide.is_colliding() && do_real_collision_stuff)
@@ -92,7 +92,8 @@ MovingObject::do_collision(Rectf rect, bool do_real_collision_stuff,
 				m_physics.set_y_vel(0);
 				move(0, collide.top_constraint);
 			}
-		} else if (collide.bottom)
+		}
+		else if (collide.bottom)
 		{
 			if (m_physics.get_y_vel() < 0)
 			{
@@ -100,31 +101,37 @@ MovingObject::do_collision(Rectf rect, bool do_real_collision_stuff,
 				m_grounded = true;
 				move(0, -collide.bottom_constraint);
 			}
-		} else if (collide.left)
+		}
+		else if (collide.left)
 		{
-			std::cout << collide.top_constraint << " " << collide.left_constraint << " "
-			          << collide.right_constraint << " " << collide.bottom_constraint << std::endl;
-			if (collide.top_constraint == 32 && collide.right_constraint == 32 &&
-			    collide.bottom_constraint == 32 && collide.left_constraint == 32)
+		std::cout << collide.top_constraint << " " << collide.left_constraint << " " << collide.right_constraint << " " << collide.bottom_constraint << std::endl;
+			if (collide.top_constraint == 32 &&
+			    collide.right_constraint == 32 &&
+				collide.bottom_constraint == 32 &&
+				collide.left_constraint == 32)
 			{
 				move(0, -32);
-			} else
+			}
+			else
 				move(collide.left_constraint, 0);
-		} else if (collide.right)
+		}
+		else if (collide.right)
 			move(-collide.right_constraint, 0);
 	}
 	return collide;
 }
 
 void
-MovingObject::do_slope_collision(uint16_t sl_t, Vec2 line_beg, Vec2 line_end,
-                                 bool do_real_collision_stuff, std::optional<Rectf> custom_colbox)
+MovingObject::do_slope_collision(uint16_t sl_t,
+                                 Vec2 line_beg, Vec2 line_end,
+                                 bool do_real_collision_stuff,
+                                 std::optional<Rectf> custom_colbox)
 {
 	Collision::col_side_t<float> cols[Collision::COL_SIZE_MAX];
-	Rectf colbox       = (custom_colbox ? *custom_colbox : get_colbox());
-	int collide        = Collision::line_rect(cols, line_beg, line_end, colbox);
+	Rectf colbox = (custom_colbox ? *custom_colbox : get_colbox());
+	int collide = Collision::line_rect(cols, line_beg, line_end, colbox);
 	bool is_slope_roof = (sl_t & Collision::SLOPE_NORTHEAST) == Collision::SLOPE_NORTHEAST ||
-	                     (sl_t & Collision::SLOPE_NORTHWEST) == Collision::SLOPE_NORTHWEST;
+		(sl_t & Collision::SLOPE_NORTHWEST) == Collision::SLOPE_NORTHWEST;
 	if (collide)
 	{
 		bool top = false;
@@ -149,8 +156,8 @@ MovingObject::do_slope_collision(uint16_t sl_t, Vec2 line_beg, Vec2 line_end,
 
 					m_grounded = true;
 				}
-			} else
-			{
+			}
+			else {
 				if (cols[i].first == RECT_RIGHT)
 					move(0, -(colbox.top - cols[i].second.y - 0.3));
 				if (cols[i].first == RECT_LEFT)
@@ -161,9 +168,11 @@ MovingObject::do_slope_collision(uint16_t sl_t, Vec2 line_beg, Vec2 line_end,
 			}
 		}
 		m_on_slope = true;
-	} else
+	}
+	else
 		m_on_slope = false;
 }
+
 
 Collision::CollideInfo<float>
 MovingObject::colliding_with(const MovingObject &other) const
@@ -194,6 +203,7 @@ MovingObject::update(Sector &sector, Tilemap &tilemap)
 		{
 			move(0, -movement.y);
 		}
+
 	}
 
 	for (int x = colbox.left; x <= colbox.right; ++x)
@@ -205,8 +215,7 @@ MovingObject::update(Sector &sector, Tilemap &tilemap)
 				continue;
 			for (MovingObject *obj : *objects)
 			{
-				if (obj == this)
-					continue;
+				if (obj == this) continue;
 
 				auto collide = do_collision(*obj, obj->is_tilelike(), colbox_tmp);
 				if (collide)
@@ -231,6 +240,7 @@ MovingObject::update(Sector &sector, Tilemap &tilemap)
 				if (x != std::clamp<long>(x, m_last_colbox.left, m_last_colbox.right) ||
 				    y != std::clamp<long>(y, m_last_colbox.top, m_last_colbox.bottom))
 					g_collision_system.add(x, y, this);
+
 	}
 	m_last_colbox = colbox;
 }
@@ -239,7 +249,7 @@ void
 MovingObject::draw()
 {
 	if (g_settings->show_hitboxes)
-		g_video_system->get_painter()->draw_fill_rect(get_colbox(), { 155, 30, 30, 255 / 2 });
+		g_video_system->get_painter()->draw_fill_rect(get_colbox(), {155, 30, 30, 255/2});
 }
 
 void
@@ -254,10 +264,11 @@ MovingObject::move(double x, double y)
 void
 MovingObject::move_to(float x, float y)
 {
-	float old_width = m_rect.get_width(), old_height = m_rect.get_height();
-	m_rect.left   = x;
-	m_rect.right  = x + old_width;
-	m_rect.top    = y;
+	float old_width = m_rect.get_width(),
+	      old_height = m_rect.get_height();
+	m_rect.left = x;
+	m_rect.right = x + old_width;
+	m_rect.top = y;
 	m_rect.bottom = y + old_height;
 }
 

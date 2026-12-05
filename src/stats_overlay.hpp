@@ -24,8 +24,8 @@ public:
 	~StatsOverlay() = default;
 
 	void draw();
-
 private:
+
 };
 
 #endif

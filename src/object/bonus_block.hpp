@@ -31,14 +31,12 @@ public:
 	bool parse_sexp(SexpElt);
 
 	static std::string_view class_id() { return "bonusblock"; }
-	static GameObject *construct(SexpElt elt);
+	static GameObject* construct(SexpElt elt);
 
-	void on_collision(Sector &sector, MovingObject &obj,
-	                  Collision::CollideInfo<float> colbox) override;
+	void on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> colbox) override;
 
 	void update(Sector &sector, Tilemap &tilemap) override;
 	void draw() override;
-
 private:
 	enum Powerup::PowerupType m_type;
 	bool m_activated;

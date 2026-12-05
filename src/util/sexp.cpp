@@ -14,31 +14,30 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "sexp.hpp"
-
-#include <format>
-#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
-#include <string>
 #include <vector>
+#include <format>
+#include <fstream>
+#include <string>
+#include <format>
+#include "sexp.hpp"
 
-SexpElt::SexpElt()
-    : m_elt(nullptr)
-{
-}
+SexpElt::SexpElt() :
+	m_elt(nullptr)
+{}
 
-SexpElt::SexpElt(sexp_t *me)
-    : m_elt(me)
-{
-}
+SexpElt::SexpElt(sexp_t *me) :
+	m_elt(me)
+{}
 
 SexpElt
 SexpElt::copy()
 {
 	return SexpElt(m_elt);
 }
+
 
 SexpElt
 SexpElt::next()
@@ -70,13 +69,14 @@ SexpElt::get_int()
 
 long
 SexpElt::get_int_or(long that)
-try
-{
+try {
 	return get_int();
-} catch (const std::out_of_range &)
+}
+catch (const std::out_of_range&)
 {
 	return that;
 }
+
 
 double
 SexpElt::get_number()
@@ -115,26 +115,27 @@ find_in_list(SexpElt curr, const std::string &name, int max_depth)
 	return SexpElt();
 }
 
+
 SexpElt
 SexpElt::find_car(const std::string &name, int max_depth)
 {
 	return find_in_list(*this, name, max_depth < 0 ? max_depth : max_depth + 1);
 }
 
+
 // ============================================= //
 
-SexpParser::SexpParser()
-    : m_sexp(nullptr, destroy_sexp)
+SexpParser::SexpParser() :
+	m_sexp(nullptr, destroy_sexp)
 {
 }
 
 SexpElt
 SexpParser::read_data(const std::vector<char> &data)
 {
-	sexp_t *sexp = parse_sexp((char *) data.data(), data.size());
+	sexp_t *sexp = parse_sexp((char*)data.data(), data.size());
 	if (!sexp)
-		throw std::runtime_error(std::format("Failed to parse S-Expression (errno: {})",
-		                                     (int) sexp_errno));
+		throw std::runtime_error(std::format("Failed to parse S-Expression (errno: {})", (int)sexp_errno));
 	m_sexp.reset(sexp);
 
 	return SexpElt(sexp);
@@ -163,8 +164,10 @@ SexpParser::read_file(const std::string &filename)
 	try
 	{
 		return read_data(buffer);
-	} catch (std::exception &e)
+	}
+	catch (std::exception &e)
 	{
 		throw std::runtime_error(std::format("{} for file \"{}\"", e.what(), filename));
 	}
+
 }

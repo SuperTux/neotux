@@ -22,15 +22,12 @@
 class Physics
 {
 public:
-	Physics()
-	    : ax(0)
-	    , ay(0)
-	    , vx(0)
-	    , vy(0)
-	    , gravity_enabled_flag(true)
-	    , gravity_modifier(1.0)
-	{
-	}
+	Physics() :
+		ax(0), ay(0),
+		vx(0), vy(0),
+		gravity_enabled_flag(true),
+		gravity_modifier(1.0)
+	{}
 	~Physics() = default;
 
 	//void reset();
@@ -58,7 +55,6 @@ public:
 		vy += ay * g_dtime;
 		return { Vec2::type(vx * g_dtime), Vec2::type(vy * g_dtime) };
 	}
-
 private:
 	double ax, ay;
 	double vx, vy;

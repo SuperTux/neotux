@@ -17,33 +17,30 @@
 #ifndef SUPERTUX_SRC_THREAD_WORKER_HPP
 #define SUPERTUX_SRC_THREAD_WORKER_HPP
 
-#include <atomic>
-#include <functional>
 #include <iostream>
 #include <list>
 #include <memory>
 #include <optional>
-#include <thread>
 #include <vector>
+#include <thread>
+#include <atomic>
+#include <functional>
 
 struct ThreadInfo
 {
-	ThreadInfo()
-	    : m_done{ std::make_shared<std::atomic_bool>(false) }
-	{
-	}
+	ThreadInfo() :
+		m_done{std::make_shared<std::atomic_bool>(false)}
+	{}
 	~ThreadInfo() = default;
 
 	void mark_as_done() { *m_done = true; }
-
 private:
 	std::shared_ptr<std::atomic_bool> m_done = nullptr;
 
 	friend class ThreadWorker;
 };
 
-struct ThreadPair
-{
+struct ThreadPair {
 	ThreadInfo info;
 	std::thread thread{};
 };
@@ -57,7 +54,7 @@ public:
 	ThreadWorker(size_t max);
 	~ThreadWorker();
 
-	template<typename F, typename... Args>
+	template <typename F, typename ...Args>
 	bool spawn(id_t &id, F &&f, Args &&...args)
 	{
 		if (m_threads.size() >= m_max_threads)
@@ -65,16 +62,14 @@ public:
 
 		// Safe, since m_threads is std::list
 		ThreadPair &pair = m_threads.emplace_back();
-		auto bound       = std::bind(std::forward<F>(f), std::forward<Args>(args)...,
-		                             std::ref(pair.info));
-		pair.thread      = std::move(std::thread(std::move(bound)));
-		id               = pair.thread.get_id();
+		auto bound = std::bind(std::forward<F>(f), std::forward<Args>(args)..., std::ref(pair.info));
+		pair.thread = std::move(std::thread(std::move(bound)));
+		id = pair.thread.get_id();
 		return true;
 	}
 
 	std::optional<id_t> poll();
 	void remove_thread(id_t id);
-
 public:
 	ThreadInfo info;
 	size_t m_max_threads;

@@ -15,7 +15,6 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "collision.hpp"
-
 #include "util/logger.hpp"
 
 namespace Collision
@@ -24,7 +23,7 @@ namespace Collision
 Vec2
 get_normal_from_slope_metas(uint16_t meta)
 {
-	uint16_t deform = (uint16_t) ((float) meta / 16.f);
+	uint16_t deform = (uint16_t)((float)meta / 16.f);
 	Vec2 line;
 	switch (deform)
 	{
@@ -45,10 +44,11 @@ get_normal_from_slope_metas(uint16_t meta)
 		break;
 	}
 
+
 	line.normalize();
 	Vec2::type tmp = line.y;
-	line.y         = -line.x;
-	line.x         = tmp;
+	line.y = -line.x;
+	line.x = tmp;
 
 	uint8_t dir_mask = meta & DIRECTION_MASK;
 	if (dir_mask > 1)
@@ -61,28 +61,28 @@ get_normal_from_slope_metas(uint16_t meta)
 bool
 get_line_from_slope_metas(uint16_t meta, Vec2 *lines)
 {
-	uint16_t deform = (uint16_t) ((float) meta / 16.f);
+	uint16_t deform = (uint16_t)((float)meta / 16.f);
 	switch (deform)
 	{
 	case 0:
-		lines[0] = { 0.f, 0.f };
-		lines[1] = { 1.f, 1.f };
+		lines[0] = {  0.f,  0.f };
+		lines[1] = {  1.f,  1.f };
 		break;
 	case 1:
-		lines[0] = { 0.f, 0.5f };
-		lines[1] = { 1.f, 1.f };
+		lines[0] = {  0.f, 0.5f };
+		lines[1] = {  1.f,  1.f };
 		break;
 	case 2:
-		lines[0] = { 0.f, 0.f };
-		lines[1] = { 1.f, 0.5f };
+		lines[0] = {  0.f,  0.f };
+		lines[1] = {  1.f, 0.5f };
 		break;
 	case 3:
-		lines[0] = { 0.f, 0.f };
-		lines[1] = { 0.5f, 1.f };
+		lines[0] = {  0.f,  0.f };
+		lines[1] = { 0.5f,  1.f };
 		break;
 	case 4:
-		lines[0] = { 0.5f, 0.f };
-		lines[1] = { 1.f, 1.f };
+		lines[0] = { 0.5f,  0.f };
+		lines[1] = {  1.f,  1.f };
 		break;
 	default:
 		Logger::warn("Invalid slope deformation!");
@@ -94,10 +94,10 @@ get_line_from_slope_metas(uint16_t meta, Vec2 *lines)
 	if (dir_mask > 1)
 	{
 		Vec2::type tmp = lines[1].y;
-		lines[1].y     = lines[0].y;
-		lines[0].y     = tmp;
+		lines[1].y = lines[0].y;
+		lines[0].y = tmp;
 	}
 	return true;
 }
 
-}  // namespace Collision
+} // namespace Collision

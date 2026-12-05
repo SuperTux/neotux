@@ -19,9 +19,8 @@
 
 #include <cstdint>
 #include <vector>
-
-#include "config.h"
 #include "thread_worker.hpp"
+#include "config.h"
 #include "tile.hpp"
 #include "video/texture.hpp"
 
@@ -46,7 +45,7 @@ public:
 	void update_texture_worker(Tilemap *parent, ThreadInfo &info);
 	Texture *get_texture() const { return m_texture.get(); }
 
-	Tile &get_tile(uint8_t x, uint8_t y);
+	Tile& get_tile(uint8_t x, uint8_t y);
 	void set_tile(uint8_t x, uint8_t y, unsigned long id);
 
 private:

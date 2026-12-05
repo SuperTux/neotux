@@ -16,8 +16,8 @@
 
 #include "bgfx_program.hpp"
 
-BGFXProgram::BGFXProgram(const std::string &frag_shader, const std::string &vert_shader)
-    : m_files{ frag_shader, vert_shader }
+BGFXProgram::BGFXProgram(const std::string& frag_shader, const std::string& vert_shader) :
+	m_files{frag_shader, vert_shader}
 {
 	load_program();
 }
@@ -25,13 +25,14 @@ BGFXProgram::BGFXProgram(const std::string &frag_shader, const std::string &vert
 void
 BGFXProgram::load_program()
 {
-	const std::string &frag_shader = m_files[0];
-	const std::string &vert_shader = m_files[1];
-	//	m_program = bgfx::createProgram(
-	//		bgfx::createShader());
+	const std::string& frag_shader = m_files[0];
+	const std::string& vert_shader = m_files[1];
+//	m_program = bgfx::createProgram(
+//		bgfx::createShader());
 }
 
 void
-BGFXProgram::add_shader(const std::string &filename)
+BGFXProgram::add_shader(const std::string& filename)
 {
+
 }

@@ -15,13 +15,12 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "bgfx_texture.hpp"
-
 #include <SDL3_image/SDL_image.h>
 
 void
-BGFXTexture::load_file(const std::string &filename)
+BGFXTexture::load_file(const std::string& filename)
 {
-	SDL_Surface *surface = Texture::create_surface(filename);
-	size.width           = surface->w;
-	size.height          = surface->h;
+	SDL_Surface* surface = Texture::create_surface(filename);
+	size.width  = surface->w;
+	size.height = surface->h;
 }

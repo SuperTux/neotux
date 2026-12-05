@@ -14,19 +14,16 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "gui_reader.hpp"
-
 #include <format>
-
+#include "gui_reader.hpp"
 #include "util/filesystem.hpp"
 #include "util/logger.hpp"
 
-GuiReader::GuiReader()
-    : m_parser()
-{
-}
+GuiReader::GuiReader() :
+	m_parser()
+{}
 
-Widget *
+Widget*
 GuiReader::open(const std::string &filename)
 {
 	SexpElt root;

@@ -14,10 +14,9 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "filesystem.hpp"
-
-#include <iostream>
 #include <string>
+#include <iostream>
+#include "filesystem.hpp"
 
 #include "config.h"
 #ifndef NEOTUX_DATA_DIR
@@ -28,7 +27,7 @@ namespace FS
 {
 
 std::string
-path(const std::string &file)
+path(const std::string& file)
 {
 	return join(NEOTUX_DATA_DIR, file);
 }

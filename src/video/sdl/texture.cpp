@@ -15,21 +15,18 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "texture.hpp"
-
-#include "sdl_video_system.hpp"
 #include "util/logger.hpp"
-#include "video/sdl/painter.hpp"
 #include "video/video_system.hpp"
+#include "sdl_video_system.hpp"
+#include "video/sdl/painter.hpp"
 
-SDLTexture::SDLTexture(std::string filename, bool as_surface /* = false */)
-    : SDLTexture{ create_surface(filename), as_surface ? false : true, as_surface }
-{
-}
+SDLTexture::SDLTexture(std::string filename, bool as_surface /* = false */) :
+	SDLTexture{create_surface(filename), as_surface ? false : true, as_surface}
+{}
 
-SDLTexture::SDLTexture(SDL_Surface *const surface, bool destroy_surface /* = false */,
-                       bool keep_surface)
-    : Texture()
-    , m_sdl_texture{ nullptr, SDL_DestroyTexture }
+SDLTexture::SDLTexture(SDL_Surface * const surface, bool destroy_surface/* = false */, bool keep_surface) :
+	Texture(),
+	m_sdl_texture{nullptr, SDL_DestroyTexture}
 {
 #ifndef NDEBUG
 	if (!surface)
@@ -38,14 +35,14 @@ SDLTexture::SDLTexture(SDL_Surface *const surface, bool destroy_surface /* = fal
 		return;
 	}
 #endif
-	SDLVideoSystem *video = static_cast<SDLVideoSystem *>(g_video_system.get());
-	SDLPainter *painter   = static_cast<SDLPainter *>(g_video_system->get_painter());
+	SDLVideoSystem *video = static_cast<SDLVideoSystem*>(g_video_system.get());
+	SDLPainter *painter = static_cast<SDLPainter*>(g_video_system->get_painter());
 	if (!keep_surface)
 	{
-		SDL_Texture *texture = SDL_CreateTextureFromSurface(painter->m_sdl_renderer.get(), surface);
-		size.width           = surface->w;
-		size.height          = surface->h;
-		m_sdl_texture.reset(texture);
+	SDL_Texture *texture = SDL_CreateTextureFromSurface(painter->m_sdl_renderer.get(), surface);
+	size.width = surface->w;
+	size.height = surface->h;
+	m_sdl_texture.reset(texture);
 	}
 
 	if (keep_surface)
@@ -57,6 +54,7 @@ SDLTexture::SDLTexture(SDL_Surface *const surface, bool destroy_surface /* = fal
 			Logger::debug("But the surface is deleted...");
 			SDL_DestroySurface(surface);
 		}
-	} else if (destroy_surface)
+	}
+	else if (destroy_surface)
 		SDL_DestroySurface(surface);
 }

@@ -20,7 +20,7 @@
 #include <cmath>
 #include <string>
 
-template<typename T>
+template <typename T>
 class Vec2_t
 {
 public:
@@ -28,23 +28,24 @@ public:
 	T x;
 	T y;
 
-	Vec2_t(T val = T())
-	    : x{ val }
-	    , y{ val }
-	{
-	}
-	Vec2_t(T x, T y)
-	    : x{ x }
-	    , y{ y }
-	{
-	}
+	Vec2_t(T val = T()) :
+		x{val},
+		y{val}
+	{}
+	Vec2_t(T x, T y) :
+		x{x},
+		y{y}
+	{}
 	~Vec2_t() = default;
 
-	T magnitude() { return std::sqrt(std::pow<T>(x, 2) + std::pow<T>(y, 2)); }
-
-	Vec2_t<T> average(const Vec2_t<T> &other)
+	T magnitude()
 	{
-		return { (x + other.x) / (T) 2, (y + other.y) / (T) 2 };
+		return std::sqrt(std::pow<T>(x, 2) + std::pow<T>(y, 2));
+	}
+
+	Vec2_t<T> average(const Vec2_t<T>& other)
+	{
+		return { (x + other.x) / (T)2, (y + other.y) / (T)2 };
 	}
 
 	void rotate(T theta)
@@ -78,15 +79,23 @@ public:
 		return tmp;
 	}
 
+
 	T distance(Vec2_t<T> other)
 	{
-		return std::sqrt(std::pow<T>(x - other.x, 2) + std::pow<T>(y - other.y, 2));
+		return std::sqrt(
+			std::pow<T>(x - other.x, 2) + std::pow<T>(y - other.y, 2));
 	}
 
-	bool operator<(Vec2_t<T> other) { return x < other.x && y < other.y; }
+	bool operator<(Vec2_t<T> other)
+	{
+		return x < other.x && y < other.y;
+	}
 #define operatorX(op, opinc) \
-	Vec2_t<T> operator op(Vec2_t<T> other) { return { x op other.x, y op other.y }; } \
-	void operator opinc(Vec2_t<T> other) \
+	Vec2_t<T> operator op (Vec2_t<T> other) \
+	{ \
+		return { x op other.x, y op other.y }; \
+	} \
+	void operator opinc (Vec2_t<T> other) \
 	{ \
 		x opinc other.x; \
 		y opinc other.y; \
@@ -98,12 +107,16 @@ public:
 	operatorX(/, /=)
 #undef operatorX
 
-	std::string to_string() { return "(" + std::to_string(x) + ", " + std::to_string(y) + ")"; }
+	std::string
+	to_string()
+	{
+		return "(" + std::to_string(x) + ", " + std::to_string(y) + ")";
+	}
 };
 
 using IVec2 = Vec2_t<long>;
 using FVec2 = Vec2_t<float>;
 using DVec2 = Vec2_t<double>;
-using Vec2  = FVec2;
+using Vec2 = FVec2;
 
 #endif

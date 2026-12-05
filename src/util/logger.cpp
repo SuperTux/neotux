@@ -19,32 +19,29 @@
 
 Logger g_logger;
 
-void
-Logger::log(Level lv, const std::string &lvname, const std::string &cat, const std::string &msg)
+void Logger::log(Level lv, const std::string& lvname, const std::string& cat,
+                 const std::string& msg)
 {
-	std::ostream &stream = (lv == ERROR) ? std::cerr : std::cout;
+	std::ostream& stream = (lv == ERROR) ? std::cerr : std::cout;
 
 	stream << "[" << get_color_code(lv) << lvname << "\033[0m] [" << cat << "] " << msg
-	       << std::endl;
+	        << std::endl;
 }
 
-void
-Logger::log(Level lv, const std::string &lvname, const std::string &msg)
+void Logger::log(Level lv, const std::string& lvname, const std::string& msg)
 {
-	std::ostream &stream = (lv == ERROR) ? std::cerr : std::cout;
+	std::ostream& stream = (lv == ERROR) ? std::cerr : std::cout;
 
 	stream << "[" << get_color_code(lv) << lvname << "\033[0m] " << msg << std::endl;
 }
 
-std::string
-Logger::get_color_code(Level lv)
+std::string Logger::get_color_code(Level lv)
 {
-	static char *no_color = std::getenv("NO_COLOR");
+	static char* no_color = std::getenv("NO_COLOR");
 	if (no_color != NULL && no_color[0] != '\0')
 		return "";
 
-	switch (lv)
-	{
+	switch (lv) {
 	case INFO:
 		return "\033[0;36m";
 

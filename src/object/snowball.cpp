@@ -15,18 +15,17 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "snowball.hpp"
-
 #include "collision.hpp"
 #include "collision_system.hpp"
 #include "object/player.hpp"
 #include "object/retro/retro_player.hpp"
 #include "video/painter.hpp"
 
-Snowball::Snowball()
-    : MovingSprite("images/creatures/snowball/snowball.sprite", "snowball")
-    , m_dir(false)
-    , m_squished(false)
-    , m_squish_timer(3000.0, 1)
+Snowball::Snowball() :
+	MovingSprite("images/creatures/snowball/snowball.sprite", "snowball"),
+	m_dir(false),
+	m_squished(false),
+	m_squish_timer(3000.0, 1)
 {
 	enable_gravity();
 	set_collidable(true);
@@ -34,7 +33,7 @@ Snowball::Snowball()
 	set_action("left");
 }
 
-GameObject *
+GameObject*
 Snowball::construct(SexpElt elt)
 {
 	Snowball *that = new Snowball();
@@ -45,7 +44,7 @@ Snowball::construct(SexpElt elt)
 void
 Snowball::on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide)
 {
-	Player *player = dynamic_cast<Player *>(&obj);
+	Player *player = dynamic_cast<Player*>(&obj);
 	if (!player || m_squished)
 		return;
 	if (collide.top)
@@ -54,7 +53,7 @@ Snowball::on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo
 		m_squish_timer.reset();
 		m_squished = true;
 		set_action("squished-left");
-		RetroPlayer *retroplayer = dynamic_cast<RetroPlayer *>(&obj);
+		RetroPlayer *retroplayer = dynamic_cast<RetroPlayer*>(&obj);
 		if (retroplayer)
 			retroplayer->m_jumped = false;
 		obj.set_y_vel(0.4);
@@ -80,16 +79,17 @@ Snowball::update(Sector &sector, Tilemap &tilemap)
 		return;
 	}
 
+
 	for (auto &colinfo : m_colinfo)
 	{
 		if (colinfo.left && m_dir == false)
 		{
-			m_dir  = true;
+			m_dir = true;
 			m_flip = FLIP_HORIZONTAL;
 		}
 		if (colinfo.right && m_dir == true)
 		{
-			m_dir  = false;
+			m_dir = false;
 			m_flip = 0;
 		}
 	}

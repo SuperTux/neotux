@@ -15,80 +15,78 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "platforming_test.hpp"
-
-#include "camera.hpp"
 #include "input_manager.hpp"
-#include "level_reader.hpp"
 #include "math/size.hpp"
+#include "camera.hpp"
 #include "object/moving_sprite.hpp"
 #include "object/player.hpp"
-#include "tiles_reader.hpp"
 #include "timer.hpp"
 #include "video/video_system.hpp"
+#include "level_reader.hpp"
+#include "tiles_reader.hpp"
 
 void
 PlatformingTest::run()
 {
-	Size winsize       = g_video_system->get_window_size();
-	g_rtcontext.width  = winsize.width;
+	Size winsize = g_video_system->get_window_size();
+	g_rtcontext.width = winsize.width;
 	g_rtcontext.height = winsize.height;
-	
+
 	g_mixer.play_music("music/antarctic/chipdisko.music");
-	
-	g_tiles_reader.open();	
-	
+
+	g_tiles_reader.open();
+
 	LevelReader reader;
-	Level *level     = reader.open("levels/collision_test.stl");
-	Sector &sector   = level->get_sector(0);
+	Level *level = reader.open("levels/collision_test.stl");
+	Sector &sector = level->get_sector(0);
 	Tilemap *tilemap = sector.get_tilemap_by_zpos(0);
 
-	Painter *painter = g_video_system->get_painter();
+	Painter* painter = g_video_system->get_painter();
 	painter->register_camera(&g_rtcontext);
 
 	MovingSprite sprite("images/creatures/tux/tux.sprite", "super the tux");
 	sprite.set_action("small-stand-right");
 
 	Player player{};
-	Timer timer{ 1000, -1 };
+	Timer timer{1000, -1};
 
 	BEGIN_GAME_LOOP
-	handle_events();
-	painter->clear();
+		handle_events();
+		painter->clear();
 
-	sprite.update(sector, *tilemap);
+		sprite.update(sector, *tilemap);
 
-	Rectf mouse_rect(g_input_manager.get_mouse_x(), g_input_manager.get_mouse_y(), { 0, 0 });
-	if (g_input_manager.is_mouse_down() == true)
-	{
-		if (g_input_manager.get_mouse_button() == 1)
+		Rectf mouse_rect(g_input_manager.get_mouse_x(), g_input_manager.get_mouse_y(), {0, 0});
+		if (g_input_manager.is_mouse_down() == true)
 		{
-			player.disable_gravity();
-			player.move((double) g_input_manager.get_mouse_dx() * g_dtime,
-			            (double) g_input_manager.get_mouse_dy() * g_dtime);
+			if (g_input_manager.get_mouse_button() == 1)
+			{
+				player.disable_gravity();
+				player.move((double)g_input_manager.get_mouse_dx()*g_dtime,
+				            (double)g_input_manager.get_mouse_dy()*g_dtime);
+			}
 		}
-	} else
-	{
-		if (player.m_likes_falling == false)
+		else
 		{
-			player.set_y_vel(0.0);
-			player.enable_gravity();
+			if (player.m_likes_falling == false)
+			{
+				player.set_y_vel(0.0);
+				player.enable_gravity();
+			}
 		}
-	}
 
-	player.update(sector, *tilemap);
-	tilemap->try_object_collision(player);
+		player.update(sector, *tilemap);
+		tilemap->try_object_collision(player);
 
-	if (timer.tick())
-		std::cout << "Timer ticked!" << std::endl;
+		if (timer.tick())
+			std::cout << "Timer ticked!" << std::endl;
 
-	g_rtcontext.x = (player.get_rect().left + player.get_rect().get_width() / 2.f) -
-	                g_rtcontext.width / 2.f;
-	g_rtcontext.y = (player.get_rect().top + player.get_rect().get_height() / 2.f) -
-	                g_rtcontext.height / 2.f;
+		g_rtcontext.x = (player.get_rect().left + player.get_rect().get_width() / 2.f) - g_rtcontext.width / 2.f;
+		g_rtcontext.y = (player.get_rect().top + player.get_rect().get_height() / 2.f) - g_rtcontext.height / 2.f;
 
-	tilemap->draw(g_rtcontext);
-	player.draw();
-	sprite.draw();
+		tilemap->draw(g_rtcontext);
+		player.draw();
+		sprite.draw();
 	END_GAME_LOOP
 
 	delete level;

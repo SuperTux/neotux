@@ -18,8 +18,8 @@
 
 Stats g_stats{};
 
-Stats::Stats()
-    : m_timer(1000, -1)
+Stats::Stats() :
+	m_timer(1000, -1)
 {
 	reset();
 }
@@ -46,7 +46,8 @@ Stats::bump_coins()
 		coins = 0;
 		++lives;
 		g_mixer.play_sound("sounds/retro/lifeup.wav");
-	} else
+	}
+	else
 		g_mixer.play_sound("sounds/retro/distro.wav");
 }
 

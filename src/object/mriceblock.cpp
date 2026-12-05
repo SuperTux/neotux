@@ -15,20 +15,19 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "mriceblock.hpp"
-
 #include "audio/mixer.hpp"
 #include "collision.hpp"
 #include "collision_system.hpp"
 #include "object/player.hpp"
 #include "video/painter.hpp"
 
-MrIceBlock::MrIceBlock()
-    : MovingSprite("images/creatures/iceblock/iceblock.sprite", "mriceblock")
-    , m_dir(false)
-    , m_flat(false)
-    , m_kicked(false)
-    , m_wakeup(5000.0, -1)
-    , m_iframe(400.0, 1)
+MrIceBlock::MrIceBlock() :
+	MovingSprite("images/creatures/iceblock/iceblock.sprite", "mriceblock"),
+	m_dir(false),
+	m_flat(false),
+	m_kicked(false),
+	m_wakeup(5000.0, -1),
+	m_iframe(400.0, 1)
 {
 	enable_gravity();
 	set_collidable(true);
@@ -36,7 +35,7 @@ MrIceBlock::MrIceBlock()
 	set_action("left");
 }
 
-GameObject *
+GameObject*
 MrIceBlock::construct(SexpElt elt)
 {
 	MrIceBlock *that = new MrIceBlock();
@@ -47,7 +46,7 @@ MrIceBlock::construct(SexpElt elt)
 void
 MrIceBlock::on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide)
 {
-	Player *player = dynamic_cast<Player *>(&obj);
+	Player *player = dynamic_cast<Player*>(&obj);
 
 	if (m_kicked || (!m_kicked && !m_flat))
 	{
@@ -77,8 +76,8 @@ MrIceBlock::on_collision(Sector &sector, MovingObject &obj, Collision::CollideIn
 			m_iframe.reset();
 			m_flat = true;
 			set_action("flat-left");
-		} else
-		{
+		}
+		else {
 			m_wakeup.reset();
 			m_iframe.reset();
 			m_kicked = false;
@@ -93,7 +92,7 @@ MrIceBlock::on_collision(Sector &sector, MovingObject &obj, Collision::CollideIn
 			m_iframe.reset();
 			m_kicked = true;
 			g_mixer.play_sound("sounds/retro/kick.wav");
-			m_dir  = player->m_direction;
+			m_dir = player->m_direction;
 			m_flip = m_dir ? FLIP_HORIZONTAL : 0;
 		}
 	}
@@ -122,12 +121,12 @@ MrIceBlock::update(Sector &sector, Tilemap &tilemap)
 	{
 		if (colinfo.left && m_dir == false)
 		{
-			m_dir  = true;
+			m_dir = true;
 			m_flip = FLIP_HORIZONTAL;
 		}
 		if (colinfo.right && m_dir == true)
 		{
-			m_dir  = false;
+			m_dir = false;
 			m_flip = 0;
 		}
 	}

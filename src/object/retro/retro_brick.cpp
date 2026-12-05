@@ -15,20 +15,19 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "retro_brick.hpp"
-
 #include "collision.hpp"
 #include "collision_system.hpp"
 #include "object/player.hpp"
 
-RetroBrick::RetroBrick()
-    : MovingSprite("images/objects/bonus_block/retro_brick.sprite", class_id())
+RetroBrick::RetroBrick() :
+	MovingSprite("images/objects/bonus_block/retro_brick.sprite", class_id())
 {
 	disable_gravity();
 	is_tilelike();
 	set_action("normal");
 }
 
-GameObject *
+GameObject*
 RetroBrick::construct(SexpElt elt)
 {
 	RetroBrick *that = new RetroBrick();

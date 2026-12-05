@@ -23,10 +23,10 @@
 class BoxWidget : public Widget, public Rectf
 {
 public:
-	BoxWidget(const Rectf &box_props, float padding = 0.0f);
-	BoxWidget(const Rectf &box_props, float padding_w, float padding_h);
-	BoxWidget(BoxWidget &&) = default;
-	virtual ~BoxWidget()    = default;
+	BoxWidget(const Rectf& box_props, float padding = 0.0f);
+	BoxWidget(const Rectf& box_props, float padding_w, float padding_h);
+	BoxWidget(BoxWidget&&) = default;
+	virtual ~BoxWidget() = default;
 
 	static std::string_view class_id() { return "box"; }
 	std::string_view obj_name() override { return "Box"; }
@@ -35,7 +35,7 @@ public:
 
 	static Rectf parse_sexp(SexpElt &elt);
 
-	virtual void draw(ViewContext &) override;
+	virtual void draw(ViewContext&) override;
 	virtual void update() override {};
 
 	//virtual void setup() override {};

@@ -15,13 +15,13 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "texture_manager.hpp"
-
 #include "util/filesystem.hpp"
 
 TextureManager g_texture_manager{};
 
 TextureManager::TextureManager()
 {
+
 }
 
 TextureManager::~TextureManager()
@@ -36,7 +36,7 @@ TextureManager::load(const std::string &filename, bool as_surface)
 	else
 	{
 		TextureRef tex = Texture::create(FS::path(filename), as_surface);
-		m_textures.insert({ filename, std::unique_ptr<Texture>(tex) });
+		m_textures.insert({filename, std::unique_ptr<Texture>(tex)});
 		return tex;
 	}
 }

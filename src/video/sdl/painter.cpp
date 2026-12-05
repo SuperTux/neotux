@@ -14,20 +14,18 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "painter.hpp"
-
 #include <SDL3/SDL_render.h>
-
-#include "camera.hpp"
 #include "config.h"
+#include "camera.hpp"
+#include "painter.hpp"
 #include "video/sdl/sdl_video_system.hpp"
 #include "video/sdl/texture.hpp"
 
-SDLPainter::SDLPainter(VideoSystem *video)
-    : Painter()
-    , m_video_system(video)
-    , m_sdl_renderer(SDL_CreateRenderer(video->window.m_sdl_window.get(), NULL),
-                     &SDL_DestroyRenderer)
+SDLPainter::SDLPainter(VideoSystem *video) :
+	Painter(),
+	m_video_system(video),
+	m_sdl_renderer(SDL_CreateRenderer(video->window.m_sdl_window.get(), NULL),
+		&SDL_DestroyRenderer)
 {
 	SDL_SetRenderDrawBlendMode(m_sdl_renderer.get(), SDL_BLENDMODE_BLEND);
 #ifdef NEOTUX_PSP
@@ -36,11 +34,14 @@ SDLPainter::SDLPainter(VideoSystem *video)
 }
 
 void
-SDLPainter::draw(TextureRef texture, std::optional<Rectf> src, std::optional<Rectf> dest, Flip flip,
-                 float alpha)
+SDLPainter::draw(TextureRef texture,
+                 std::optional<Rectf> src,
+                 std::optional<Rectf> dest,
+                 Flip flip,
+				 float alpha)
 {
-	SDLTexture *sdltex = static_cast<SDLTexture *>(texture);
-	SDL_Texture *tex   = sdltex->get_sdl_texture();
+	SDLTexture *sdltex = static_cast<SDLTexture*>(texture);
+	SDL_Texture *tex = sdltex->get_sdl_texture();
 	float last_alpha;
 
 	if (!in_camera_bounds(dest))
@@ -61,7 +62,7 @@ SDLPainter::draw(TextureRef texture, std::optional<Rectf> src, std::optional<Rec
 		dest_sdl.w *= m_context->zoom;
 		dest_sdl.h *= m_context->zoom;
 
-		dest_sdl.x += (m_context->width - (m_context->width * m_context->zoom)) / 2.0;
+		dest_sdl.x +=  (m_context->width - (m_context->width  * m_context->zoom)) / 2.0;
 		dest_sdl.y += (m_context->height - (m_context->height * m_context->zoom)) / 2.0;
 	}
 	if (m_do_clip)
@@ -77,12 +78,13 @@ SDLPainter::draw(TextureRef texture, std::optional<Rectf> src, std::optional<Rec
 	}
 	if (flip != FLIP_NONE)
 	{
-		SDL_RenderTextureRotated(m_sdl_renderer.get(), tex, src ? &src_sdl : NULL,
-		                         dest ? &dest_sdl : NULL, 0.0, NULL, (SDL_FlipMode) flip);
-	} else
-	{
-		SDL_RenderTexture(m_sdl_renderer.get(), tex, src ? &src_sdl : NULL,
-		                  dest ? &dest_sdl : NULL);
+		SDL_RenderTextureRotated(m_sdl_renderer.get(), tex,
+		    src ? &src_sdl : NULL, dest ? &dest_sdl : NULL,
+		    0.0, NULL, (SDL_FlipMode)flip);
+	}
+	else {
+		SDL_RenderTexture(m_sdl_renderer.get(), tex,
+		    src ? &src_sdl : NULL, dest ? &dest_sdl : NULL);
 	}
 	if (alpha != 1.0)
 		SDL_SetTextureAlphaModFloat(tex, last_alpha);
@@ -132,7 +134,9 @@ SDLPainter::draw_line(Vec2 l_start, Vec2 l_end, SDL_Color color)
 		l_end.y -= m_clip.top;
 	}
 	SDL_SetRenderDrawColor(m_sdl_renderer.get(), color.r, color.g, color.b, color.a);
-	SDL_RenderLine(m_sdl_renderer.get(), l_start.x, l_start.y, l_end.x, l_end.y);
+	SDL_RenderLine(m_sdl_renderer.get(),
+		l_start.x, l_start.y,
+		l_end.x, l_end.y);
 	bump_draw_count();
 }
 
@@ -151,6 +155,7 @@ SDLPainter::end_clip()
 	SDL_SetRenderViewport(m_sdl_renderer.get(), nullptr);
 	Painter::end_clip();
 }
+
 
 void
 SDLPainter::flip()

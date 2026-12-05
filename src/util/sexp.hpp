@@ -19,12 +19,11 @@
 
 #include <cstdint>
 #include <memory>
-#include <optional>
-#include <string>
-#include <string_view>
 #include <variant>
+#include <optional>
+#include <string_view>
 #include <vector>
-
+#include <string>
 #include "sexp.h"
 
 class SexpElt
@@ -32,7 +31,7 @@ class SexpElt
 public:
 	// std::string_view doesn't support stringstream, so use std::string for now
 	using string_t = std::string;
-	using value_t  = std::variant<SexpElt, string_t, std::monostate>;
+	using value_t = std::variant<SexpElt, string_t, std::monostate>;
 	SexpElt();
 	//SexpElt(SexpElt &) {};
 	SexpElt(sexp_t *);
@@ -48,7 +47,7 @@ public:
 			return SexpElt(m_elt->list);
 		return SexpElt();
 	}
-	SexpElt find_car(const std::string &name, int max_depth = -1);
+	SexpElt find_car(const std::string& name, int max_depth = -1);
 
 	string_t get_value() { return m_elt->ty == SEXP_VALUE ? m_elt->val : string_t(); }
 
@@ -67,10 +66,10 @@ public:
 	SexpElt copy();
 	SexpElt next();
 	bool next_inplace();
-
 private:
 	sexp_t *m_elt;
 };
+
 
 /*
  * Only supports 1 s-exp (typically the root one) at the moment
@@ -87,7 +86,6 @@ public:
 	SexpElt read_data(const std::vector<char> &data);
 	SexpElt read_file(const std::string &filename);
 	void destroy();
-
 private:
 	std::unique_ptr<sexp_t, decltype(&destroy_sexp)> m_sexp;
 };

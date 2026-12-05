@@ -22,23 +22,23 @@
 
 #include <cstdint>
 #include <cstdlib>
-#include <format>
+#include <string>
 #include <iostream>
 #include <sstream>
-#include <string>
+#include <format>
 
 class Logger;
 extern Logger g_logger;
 
-#define LOGGING_LEVEL(lv, name, func) \
-	static constexpr uint8_t name = lv; \
-	static void func(const std::string &msg) \
-	{ \
-		g_logger.log(lv, #name, msg); \
-	} \
-	static void func(const std::string &cat, const std::string &msg) \
-	{ \
-		g_logger.log(lv, #name, cat, msg); \
+#define LOGGING_LEVEL(lv, name, func)                                      \
+	static constexpr uint8_t name = lv;                                    \
+	static void func(const std::string& msg)                               \
+	{                                                                      \
+		g_logger.log(lv, #name, msg);                                      \
+	}                                                                      \
+	static void func(const std::string& cat, const std::string& msg)       \
+	{                                                                      \
+		g_logger.log(lv, #name, cat, msg);                                 \
 	}
 
 class Logger
@@ -48,19 +48,19 @@ public:
 
 	Logger() = default;
 
-	void log(Level lv, const std::string &lvname, const std::string &cat, const std::string &msg);
-	void log(Level lv, const std::string &lvname, const std::string &msg);
+	void log(Level lv, const std::string& lvname, const std::string& cat, const std::string& msg);
+	void log(Level lv, const std::string& lvname, const std::string& msg);
 
 	std::string get_color_code(Level lv);
 
 	static constexpr uint8_t DEBUG = 0;
-	static void debug(const std::string &msg)
+	static void debug(const std::string& msg)
 	{
 #ifndef NDEBUG
 		g_logger.log(DEBUG, "DEBUG", msg);
 #endif
 	}
-	static void debug(const std::string &cat, const std::string &msg)
+	static void debug(const std::string& cat, const std::string& msg)
 	{
 #ifndef NDEBUG
 		g_logger.log(DEBUG, "DEBUG", cat, msg);
@@ -71,13 +71,13 @@ public:
 	LOGGING_LEVEL(2, WARN, warn)
 	LOGGING_LEVEL(3, ERROR, error)
 
-	static void fatal(const std::string &cat, const std::string &msg, int exitcode = 1)
+	static void fatal(const std::string& cat, const std::string& msg, int exitcode = 1)
 	{
 		Logger::error(cat, msg);
 		std::exit(exitcode);
 	}
 
-	static void fatal(const std::string &msg, int exitcode = 1)
+	static void fatal(const std::string& msg, int exitcode = 1)
 	{
 		Logger::error(msg);
 		std::exit(exitcode);

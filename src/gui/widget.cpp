@@ -14,16 +14,13 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "widget.hpp"
-
 #include <SDL3/SDL_pixels.h>
-
 #include <cstdint>
-#include <functional>
 #include <iostream>
+#include <functional>
 #include <stdexcept>
 #include <unordered_map>
-
+#include "widget.hpp"
 #include "gui/box.hpp"
 #include "gui/button.hpp"
 #include "gui/container.hpp"
@@ -43,8 +40,7 @@ Widget::register_all_widgets()
 
 /*static*/ void
 Widget::parse_color(SDL_Color &color, SexpElt elt)
-try
-{
+try {
 	color.r = elt.get_int();
 	elt.next_inplace();
 	color.g = elt.get_int();
@@ -52,8 +48,8 @@ try
 	color.b = elt.get_int();
 	elt.next_inplace();
 	color.a = elt.get_int_or(255);
-} catch (...)
-{
+}
+catch (...) {
 	if (!elt.is_value())
 		return;
 	std::string val = elt.get_value();
@@ -63,19 +59,20 @@ try
 		return;
 
 	std::string bits = val.substr(1, 2);
-	color.r          = std::stoi(bits, nullptr, 16);
-	bits             = val.substr(3, 2);
-	color.g          = std::stoi(bits, nullptr, 16);
-	bits             = val.substr(5, 2);
-	color.b          = std::stoi(bits, nullptr, 16);
+	color.r = std::stoi(bits, nullptr, 16);
+	bits = val.substr(3, 2);
+	color.g = std::stoi(bits, nullptr, 16);
+	bits = val.substr(5, 2);
+	color.b = std::stoi(bits, nullptr, 16);
 	if (val.length() < 9)
 	{
 		color.a = 255;
 		return;
 	}
-	bits    = val.substr(7, 2);
+	bits = val.substr(7, 2);
 	color.a = std::stoi(bits, nullptr, 16);
 }
+
 
 /*static*/ Widget::factory_functor
 Widget::get_widget_cstor(const std::string &name)
@@ -83,10 +80,9 @@ Widget::get_widget_cstor(const std::string &name)
 	return _registered_widgets.at(name);
 }
 
-/*static*/ Widget *
+/*static*/ Widget*
 Widget::create(SexpElt elt)
-try
-{
+try {
 	//elt.next_inplace();
 	if (!elt.is_list())
 		return nullptr;
@@ -96,7 +92,8 @@ try
 
 	std::string widget_type = elt.get_value();
 	return _registered_widgets.at(widget_type)(elt.next());
-} catch (const std::out_of_range &)
+}
+catch (const std::out_of_range&)
 {
 	return nullptr;
 }

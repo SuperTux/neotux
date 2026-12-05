@@ -15,12 +15,10 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "font_manager.hpp"
-
-#include <algorithm>
-#include <utility>
-
 #include "util/filesystem.hpp"
 #include "util/logger.hpp"
+#include <algorithm>
+#include <utility>
 
 FontManager g_font_manager{};
 int SUPERTUX_MEDIUM = 0;
@@ -35,7 +33,7 @@ int
 FontManager::load_font(std::string name)
 {
 	m_fonts.emplace_back(FS::path(name));
-	return m_fonts.size() - 1;
+	return m_fonts.size()-1;
 }
 
 void
@@ -56,10 +54,7 @@ FontManager::load(int font_id, int font_size, const std::string &message, SDL_Co
 #ifndef NDEBUG
 	if (font_id >= m_fonts.size())
 	{
-		Logger::
-		    warn(std::format("Font id {} invalid! Did you call FontManager::load_builtin_fonts?",
-		                     font_id));
-		return nullptr;
+		Logger::warn(std::format("Font id {} invalid! Did you call FontManager::load_builtin_fonts?", font_id)); 		return nullptr;
 	}
 #endif
 	try_create(std::move(font_id), std::move(font_size));

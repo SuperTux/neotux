@@ -15,10 +15,10 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "tile.hpp"
-
 #include "video/texture_manager.hpp"
 
-Tile::Tile(unsigned long tile_id)
-    : m_id(tile_id)
+Tile::Tile(unsigned long tile_id) :
+	m_id(tile_id)
 {
+
 }

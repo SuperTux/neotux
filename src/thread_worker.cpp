@@ -15,14 +15,12 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "thread_worker.hpp"
-
 #include <iostream>
 
-ThreadWorker::ThreadWorker(size_t max)
-    : m_max_threads(max)
-    , m_threads()
-{
-}
+ThreadWorker::ThreadWorker(size_t max) :
+	m_max_threads(max),
+	m_threads()
+{}
 
 ThreadWorker::~ThreadWorker()
 {

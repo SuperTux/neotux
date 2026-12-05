@@ -15,20 +15,19 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "spiky.hpp"
-
 #include "collision_system.hpp"
 #include "object/player.hpp"
 #include "video/painter.hpp"
 
-Spiky::Spiky()
-    : MovingSprite("images/creatures/spiky/spiky.sprite", "spiky")
+Spiky::Spiky() :
+	MovingSprite("images/creatures/spiky/spiky.sprite", "spiky")
 {
 	enable_gravity();
 
 	set_action("bag");
 }
 
-GameObject *
+GameObject*
 Spiky::construct(SexpElt elt)
 {
 	Spiky *that = new Spiky();
@@ -39,7 +38,7 @@ Spiky::construct(SexpElt elt)
 void
 Spiky::on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide)
 {
-	Player *player = dynamic_cast<Player *>(&obj);
+	Player *player = dynamic_cast<Player*>(&obj);
 	if (!player)
 		return;
 

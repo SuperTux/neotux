@@ -18,7 +18,6 @@
 #define SUPERTUX_SRC_GUI_GUI_READER_HPP
 
 #include <string>
-
 #include "gui/widget.hpp"
 #include "util/sexp.hpp"
 
@@ -29,7 +28,6 @@ public:
 	~GuiReader() = default;
 
 	Widget *open(const std::string &filename);
-
 private:
 	SexpParser m_parser;
 };

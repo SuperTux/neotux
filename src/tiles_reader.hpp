@@ -19,7 +19,6 @@
 
 #include <string>
 #include <unordered_map>
-
 #include "tile_info.hpp"
 #include "util/sexp.hpp"
 
@@ -31,10 +30,8 @@ public:
 
 	void open(std::string filename = "");
 	void reset();
-
 public:
 	std::unordered_map<TileInfo::id_t, TileMeta> m_tiles;
-
 private:
 	std::vector<std::unique_ptr<TileInfo>> m_tileinfo;
 	SexpParser m_parser;

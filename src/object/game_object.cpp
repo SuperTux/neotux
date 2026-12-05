@@ -15,10 +15,9 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "game_object.hpp"
-
 #include <iostream>
 
-std::unordered_map<std::string_view, std::function<GameObject *(SexpElt)>> _registered_gobjects{};
+std::unordered_map<std::string_view, std::function<GameObject*(SexpElt)>> _registered_gobjects{};
 
 GameObject::factory_functor
 GameObject::get_gobject_cstor(const std::string &name)
@@ -26,7 +25,7 @@ GameObject::get_gobject_cstor(const std::string &name)
 	return _registered_gobjects.at(name);
 }
 
-GameObject *
+GameObject*
 GameObject::create(SexpElt elt)
 {
 	//elt.next_inplace();
@@ -37,11 +36,9 @@ GameObject::create(SexpElt elt)
 	//	return nullptr;
 
 	std::string gameobject_type = elt.get_value();
-	try
-	{
+	try {
 		return _registered_gobjects.at(gameobject_type)(elt.next());
-	} catch (const std::out_of_range &err)
-	{
+	} catch (const std::out_of_range &err) {
 		return nullptr;
 	}
 }

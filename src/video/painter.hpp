@@ -18,7 +18,6 @@
 #define SUPERTUX_SRC_VIDEO_PAINTER_HPP
 
 #include <SDL3/SDL_pixels.h>
-
 #include <optional>
 //#include "camera.hpp"
 #include "math/rect.hpp"
@@ -38,16 +37,19 @@ class ViewContext;
 class Painter
 {
 public:
-	Painter()          = default;
+	Painter() = default;
 	virtual ~Painter() = default;
 
-	virtual void draw(TextureRef texture, std::optional<Rectf> src, std::optional<Rectf> dest,
-	                  Flip flip = FLIP_NONE, float alpha = 1.0) = 0;
-	virtual void draw_fill_rect(Rectf dest, SDL_Color color)    = 0;
+	virtual void draw(TextureRef texture,
+	                  std::optional<Rectf> src,
+	                  std::optional<Rectf> dest,
+	                  Flip flip = FLIP_NONE,
+					  float alpha = 1.0) = 0;
+	virtual void draw_fill_rect(Rectf dest, SDL_Color color) = 0;
 	/// Do not rely on this function for your line drawing needs!
 	virtual void draw_line(Vec2 l_start, Vec2 l_end, SDL_Color color) = 0;
-	virtual void flip()                                               = 0;
-	virtual void clear()                                              = 0;
+	virtual void flip() = 0;
+	virtual void clear() = 0;
 
 	bool in_camera_bounds(std::optional<Rectf> dest);
 
@@ -55,20 +57,16 @@ public:
 	virtual void end_clip();
 
 	void register_camera(ViewContext *camera);
-	ViewContext *unregister_camera();
+	ViewContext* unregister_camera();
 
-	//#ifndef NDEBUG
+//#ifndef NDEBUG
 	inline unsigned long get_draw_count() const { return m_draw_count; }
 	inline unsigned long get_total_draw_count() const { return m_total_draw_count; }
-	inline void bump_draw_count()
-	{
-		++m_draw_count;
-		++m_total_draw_count;
-	}
+	inline void bump_draw_count() { ++m_draw_count; ++m_total_draw_count; }
 	inline void reset_draw_count() { m_draw_count = 0; }
-	unsigned long m_draw_count       = 0;
+	unsigned long m_draw_count = 0;
 	unsigned long m_total_draw_count = 0;
-	//#endif
+//#endif
 
 protected:
 	ViewContext *m_context;

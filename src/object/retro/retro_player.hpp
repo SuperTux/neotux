@@ -33,9 +33,10 @@ public:
 	void controls_move(bool right);
 	void controls_jump();
 	void handle_input();
-
 public:
-	bool m_moving, m_performed_jump, m_jumped;
+	bool m_moving,
+	     m_performed_jump,
+		 m_jumped;
 };
 
 #endif

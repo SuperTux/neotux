@@ -17,44 +17,53 @@
 #ifndef SUPERTUX_SRC_OBJECT_MOVING_SPRITE_HPP
 #define SUPERTUX_SRC_OBJECT_MOVING_SPRITE_HPP
 
+#include "timer.hpp"
+#include "util/sexp.hpp"
+#include "object/moving_object.hpp"
 #include <cstring>
 #include <unordered_map>
 
-#include "object/moving_object.hpp"
-#include "timer.hpp"
-#include "util/sexp.hpp"
-
 struct SpriteAction
 {
-	SpriteAction(double fps, int loops, std::vector<std::string> images,
-	             std::vector<Rectf> spritesheets, unsigned spritesheet_idx, float scale,
-	             int *_hitboxes)
-	    : fps(std::move(fps))
-	    , loops(loops)
-	    , images(std::move(images))
-	    , spritesheets(std::move(spritesheets))
-	    , spritesheet_idx(std::move(spritesheet_idx))
-	    , scale(std::move(scale))
-	    , hitboxes()
+	SpriteAction(double fps,
+	             int loops,
+	             std::vector<std::string> images,
+				 std::vector<Rectf> spritesheets,
+				 unsigned spritesheet_idx,
+				 float scale,
+				 int *_hitboxes) :
+		fps(std::move(fps)),
+		loops(loops),
+		images(std::move(images)),
+		spritesheets(std::move(spritesheets)),
+		spritesheet_idx(std::move(spritesheet_idx)),
+		scale(std::move(scale)),
+		hitboxes()
 	{
-		std::memcpy(hitboxes, _hitboxes, sizeof(decltype(*hitboxes)) * 4);
+		std::memcpy(hitboxes, _hitboxes, sizeof(decltype(*hitboxes))*4);
 	}
 
-	std::string get_image(Timer &timer)
+	std::string
+	get_image(Timer &timer)
 	{
 		if (images.size() == 0)
 			return "";
 		return images[timer.get_iterations() % (images.size())];
 	}
 
-	Rectf get_sprite(Timer &timer)
+	Rectf
+	get_sprite(Timer &timer)
 	{
 		if (spritesheets.size() == 0)
 			return {};
 		return spritesheets[timer.get_iterations() % (spritesheets.size())];
 	}
 
-	bool is_spritesheet() { return spritesheets.size() > 0; }
+	bool
+	is_spritesheet()
+	{
+		return spritesheets.size() > 0;
+	}
 
 	double fps;
 	int loops;

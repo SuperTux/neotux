@@ -23,15 +23,21 @@
 class ObjectState
 {
 public:
+//	static void expose(ssq::VM& vm);
+
+public:
 	ObjectState();
 	ObjectState(const std::size_t size);
 	~ObjectState() = default;
 
-	inline bool get(std::size_t idx) const { return m_state[idx]; }
-	inline void set(std::size_t idx, bool state) { m_state[idx] = state; }
+	inline bool get(std::size_t idx) const {
+		return m_state[idx];
+	}
+	inline void set(std::size_t idx, bool state) {
+		m_state[idx] = state;
+	}
 	// Convenience utility for common scenario, also useful for grepping
-	inline constexpr void set_if(bool cond, std::size_t idx, bool state)
-	{
+	inline constexpr void set_if(bool cond, std::size_t idx, bool state) {
 		if (cond)
 			set(idx, state);
 	}

@@ -32,7 +32,6 @@ public:
 	bool finished();
 
 	void set_level(Level *level) { m_level = level; }
-
 private:
 	bool m_checked, m_dont_check_again;
 	Level *m_level;

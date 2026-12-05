@@ -18,10 +18,8 @@
 #define SUPERTUX_SRC_GUI_TEXT_HPP
 
 #include <SDL3/SDL_pixels.h>
-
-#include <memory>
 #include <vector>
-
+#include <memory>
 #include "gui/box.hpp"
 
 class TextWidget : public BoxWidget
@@ -33,9 +31,9 @@ public:
 	static std::string_view class_id() { return "text"; }
 	std::string_view obj_name() override { return "Text"; }
 
-	static Widget *construct(SexpElt elt);
+	static Widget* construct(SexpElt elt);
 
-	virtual void draw(ViewContext &) override;
+	virtual void draw(ViewContext&) override;
 	virtual void update() override;
 
 private:

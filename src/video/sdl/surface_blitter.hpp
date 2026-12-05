@@ -18,25 +18,22 @@
 #define SUPERTUX_SRC_VIDEO_SDL_SURFACE_BLITTER_HPP
 
 #include <SDL3/SDL_pixels.h>
-#include <SDL3/SDL_surface.h>
-
 #include <memory>
-
+#include <SDL3/SDL_surface.h>
 #include "math/size.hpp"
 #include "video/texture.hpp"
 
 class SurfaceBlitter
 {
 public:
-	SurfaceBlitter()
-	    : m_sdl_surface{ nullptr, &SDL_DestroySurface }
-	    , m_size{}
-	{
-	}
+	SurfaceBlitter() :
+		m_sdl_surface{nullptr, &SDL_DestroySurface},
+		m_size{}
+	{}
 	SurfaceBlitter(Size size);
 	~SurfaceBlitter() = default;
 
-	const Size &get_size() const { return m_size; }
+	const Size& get_size() const { return m_size; }
 
 	SDL_Color read_pixel(int x, int y);
 	void write_pixel(int x, int y, SDL_Color color);
@@ -46,11 +43,10 @@ public:
 	void fill(SDL_Color color);
 
 	SDL_Surface *release() { return m_sdl_surface.release(); }
-	Texture *to_texture();
+	Texture* to_texture();
 	void destroy();
 	void reset();
 	void reset(Size size);
-
 private:
 	std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> m_sdl_surface;
 	Size m_size;

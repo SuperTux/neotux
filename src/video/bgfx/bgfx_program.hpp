@@ -20,20 +20,18 @@
 #include "config.h"
 
 #ifdef NEOTUX_BGFX
-#include <bgfx/bgfx.h>
-
-#include <string>
 #include <vector>
+#include <string>
+#include <bgfx/bgfx.h>
 
 class BGFXProgram
 {
 public:
-	BGFXProgram(const std::string &frag_shader, const std::string &vert_shader);
+	BGFXProgram(const std::string& frag_shader, const std::string& vert_shader);
 	~BGFXProgram() = default;
 
 	void load_program();
-	void add_shader(const std::string &filename);
-
+	void add_shader(const std::string& filename);
 private:
 	bgfx::ProgramHandle m_program;
 	// [0] Frag shader

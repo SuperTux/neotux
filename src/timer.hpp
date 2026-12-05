@@ -34,7 +34,6 @@ public:
 
 	bool tick();
 	void reset();
-
 private:
 	int m_loops;
 	unsigned m_iterations;

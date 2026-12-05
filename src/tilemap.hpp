@@ -18,12 +18,11 @@
 #define SUPERTUX_SRC_TILEMAP_HPP
 
 #include <optional>
-#include <string>
 #include <vector>
-
+#include <string>
 #include "collision.hpp"
-#include "math/size.hpp"
 #include "spatial_hash.hpp"
+#include "math/size.hpp"
 #include "thread_worker.hpp"
 #include "tile.hpp"
 #include "tile_chunk.hpp"
@@ -40,13 +39,12 @@ public:
 	Tilemap(SexpElt elt);
 	~Tilemap() = default;
 
-	Tile &get_tile(unsigned long x, unsigned long y);
+	Tile& get_tile(unsigned long x, unsigned long y);
 	long get_zpos() const { return m_zpos; }
 	Size get_size() const { return m_size; }
 
 	// TODO: Make tiles_reader a member
-	std::optional<std::vector<Collision::CollideInfo<float>>>
-	try_object_collision(MovingObject &obj);
+	std::optional<std::vector<Collision::CollideInfo<float>>> try_object_collision(MovingObject &obj);
 
 	void draw(const ViewContext &camera);
 

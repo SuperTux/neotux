@@ -17,9 +17,9 @@
 #ifndef SUPERTUX_SRC_VIDEO_SDL_PAINTER_HPP
 #define SUPERTUX_SRC_VIDEO_SDL_PAINTER_HPP
 
+#include "video/painter.hpp"
 #include "math/rect.hpp"
 #include "texture.hpp"
-#include "video/painter.hpp"
 
 struct VideoSystem;
 
@@ -29,8 +29,11 @@ public:
 	SDLPainter(VideoSystem *video);
 	~SDLPainter() = default;
 
-	void draw(TextureRef texture, std::optional<Rectf> src, std::optional<Rectf> dest,
-	          Flip flip = FLIP_NONE, float alpha = 1.0);
+	void draw(TextureRef texture,
+	          std::optional<Rectf> src,
+	          std::optional<Rectf> dest,
+	          Flip flip = FLIP_NONE,
+			  float alpha = 1.0);
 	void draw_fill_rect(Rectf dest, SDL_Color color);
 	void draw_line(Vec2 l_start, Vec2 l_end, SDL_Color color);
 	void flip();
@@ -38,7 +41,6 @@ public:
 
 	void begin_clip(Rect clip);
 	void end_clip();
-
 public:
 	VideoSystem *m_video_system;
 	std::unique_ptr<SDL_Renderer, decltype(&SDL_DestroyRenderer)> m_sdl_renderer;

@@ -18,18 +18,16 @@
 #define SUPERTUX_SRC_VIDEO_SDL_SDL_EXCEPTION_HPP
 
 #include <SDL3/SDL_error.h>
-
 #include <stdexcept>
 #include <string>
 
 class SDLException : public std::runtime_error
 {
 public:
-	SDLException(const std::string &what = "")
-	    : sdl_error{ SDL_GetError() }
-	    , std::runtime_error(what + ": " + SDL_GetError())
-	{
-	}
+	SDLException(const std::string &what = "") :
+		sdl_error{SDL_GetError()},
+		std::runtime_error(what + ": " + SDL_GetError())
+	{}
 
 	const std::string sdl_error;
 };

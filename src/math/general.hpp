@@ -14,6 +14,7 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+
 #ifndef SUPERTUX_SRC_MATH_GENERAL_HPP
 #define SUPERTUX_SRC_MATH_GENERAL_HPP
 
@@ -21,13 +22,12 @@ namespace Math
 {
 
 // Convert `X == std::clamp(X, i, j)` to `between(X, i, j)`
-template<typename T>
-bool
-between(T i, T beg, T end)
+template <typename T>
+bool between(T i, T beg, T end)
 {
 	return i >= beg && i <= end;
 }
 
-}  //namespace Math
+}
 
 #endif

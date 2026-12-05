@@ -23,6 +23,7 @@
 #include "sdl_exception.hpp"
 #include "util/filesystem.hpp"
 #include "util/logger.hpp"
+#include "mixer.hpp"
 
 struct Mixer::Impl
 {

@@ -20,7 +20,6 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
-
 #include "texture.hpp"
 
 /*
@@ -30,14 +29,14 @@
  *  since you can use any type with a std::hash function.
  */
 
-template<typename T>
+template <typename T>
 class TextureStore
 {
 public:
-	TextureStore()  = default;
+	TextureStore() = default;
 	~TextureStore() = default;
 
-	void store(Texture *tex, const std::string &filename, T id)
+	void store(Texture* tex, const std::string &filename, T id)
 	{
 		if (!m_textures.contains(filename))
 			m_textures.emplace(filename, std::unordered_map<T, std::unique_ptr<Texture>>{});
@@ -47,11 +46,10 @@ public:
 	}
 
 	TextureRef load(const std::string &filename, T id)
-	try
-	{
+	try {
 		return m_textures.at(filename).at(id).get();
-	} catch (const std::out_of_range &)
-	{
+	}
+	catch (const std::out_of_range&) {
 		return nullptr;
 	}
 

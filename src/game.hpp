@@ -17,35 +17,29 @@
 #ifndef HEADER_SUPERTUX_GAME_HPP
 #define HEADER_SUPERTUX_GAME_HPP
 
-#include <format>
-#include <memory>
-
 #include "audio/mixer.hpp"
 #include "input_manager.hpp"
 #include "settings.hpp"
 #include "util/logger.hpp"
+#include <memory>
+#include <format>
 
-#define BEGIN_GAME_LOOP \
-	double __last_time; \
+#define BEGIN_GAME_LOOP double __last_time; \
 	g_dtime = 0; \
-	while (is_running()) \
-	{ \
-		__last_time = ((double) SDL_GetTicksNS() * 0.000000001); \
-		if (!g_video_system) \
-			continue;
+	while (is_running()) { \
+		__last_time = ((double)SDL_GetTicksNS() * 0.000000001); \
+		if (!g_video_system) continue; \
 
-#define END_GAME_LOOP \
-	g_video_system->flip(); \
+#define END_GAME_LOOP g_video_system->flip(); \
 	g_input_manager.reset(); \
 	if (g_settings->forced_delay != 0) \
 		SDL_Delay(g_settings->forced_delay); \
-	g_dtime = (((double) SDL_GetTicksNS() * 0.000000001) - __last_time) * g_settings->speed; \
-	if (g_dtime > .19) \
-	{ \
+	g_dtime = (((double)SDL_GetTicksNS() * 0.000000001) - __last_time) * g_settings->speed; \
+	if (g_dtime > .19) { \
 		Logger::warn(std::format("Frame took too long! ({:.0f} ms). Skipping", g_dtime * 1000)); \
 		g_dtime = 0; \
 	} \
-	}
+}
 
 class Game
 {
@@ -61,7 +55,6 @@ public:
 	void handle_events();
 
 	bool is_running() const { return !m_quit; }
-
 public:
 	bool m_quit;
 };
@@ -73,6 +66,7 @@ get_fps()
 {
 	return 1.0 / g_dtime;
 }
+
 
 extern std::unique_ptr<Game> g_game;
 

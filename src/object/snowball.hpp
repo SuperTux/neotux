@@ -28,14 +28,12 @@ public:
 	virtual ~Snowball() = default;
 
 	static std::string_view class_id() { return "snowball"; }
-	static GameObject *construct(SexpElt elt);
+	static GameObject* construct(SexpElt elt);
 
-	void on_collision(Sector &sector, MovingObject &obj,
-	                  Collision::CollideInfo<float> collide) override;
+	void on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide) override;
 
 	void update(Sector &sector, Tilemap &tilemap) override;
 	void draw() override;
-
 private:
 	bool m_dir;
 	bool m_squished;

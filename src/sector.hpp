@@ -17,10 +17,9 @@
 #ifndef SUPERTUX_SRC_SECTOR_HPP
 #define SUPERTUX_SRC_SECTOR_HPP
 
-#include <memory>
 #include <string>
 #include <vector>
-
+#include <memory>
 #include "object/moving_object.hpp"
 #include "tilemap.hpp"
 #include "util/sexp.hpp"
@@ -31,10 +30,10 @@ public:
 	Sector(SexpElt root);
 	~Sector() = default;
 
-	Tilemap &get_tilemap(size_t idx) { return m_tilemaps[idx]; }
-	Tilemap *get_tilemap_by_zpos(long zpos);
+	Tilemap& get_tilemap(size_t idx) { return m_tilemaps[idx]; }
+	Tilemap* get_tilemap_by_zpos(long zpos);
 	const size_t num_tilemaps() const { return m_tilemaps.size(); }
-	Tilemap &operator[](size_t idx) { return get_tilemap(idx); }
+	Tilemap& operator[](size_t idx) { return get_tilemap(idx); }
 
 	void move_to_spawn(MovingObject &obj);
 
@@ -42,7 +41,6 @@ public:
 
 	void update();
 	void draw();
-
 private:
 	std::string m_name;
 

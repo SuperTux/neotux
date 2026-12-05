@@ -16,12 +16,11 @@
 
 #include "object_state.hpp"
 
-ObjectState::ObjectState()
-    : m_state()
-{
-}
+ObjectState::ObjectState() :
+	m_state()
+{ }
 
-ObjectState::ObjectState(const std::size_t size)
-    : m_state(size + 1)
+ObjectState::ObjectState(const std::size_t size) :
+	m_state(size+1)
 {
 }

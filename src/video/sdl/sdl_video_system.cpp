@@ -14,9 +14,8 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "sdl_video_system.hpp"
-
 #include "video/sdl/painter.hpp"
+#include "sdl_video_system.hpp"
 
 SDLVideoSystem::SDLVideoSystem()
 {
@@ -33,11 +32,12 @@ SDLVideoSystem::get_video_system() const
 	return VIDEO_SDL;
 }
 
+
 void
 SDLVideoSystem::init()
 {
 	create_window(0);
-	m_painter.reset(new SDLPainter(static_cast<VideoSystem *>(this)));
+	m_painter.reset(new SDLPainter(static_cast<VideoSystem*>(this)));
 	//m_sdl_renderer.reset(SDL_CreateRenderer(window.m_sdl_window.get(), NULL));
 	flip();
 }

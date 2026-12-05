@@ -21,36 +21,34 @@
 #include <memory>
 #include <string>
 
-union SDL_Event;
+union  SDL_Event;
 struct SDL_Gamepad;
 
-constexpr uint32_t BINDING_KEYBOARD_MASK = (2 << 14);
-constexpr uint32_t BINDING_GAMEPAD_MASK  = (2 << 14);
-constexpr uint32_t BINDING_CTRL_MASK     = (2 << 13);
-constexpr uint32_t BINDING_ALT_MASK      = (2 << 12);
-constexpr uint32_t BINDING_BTN_MASK      = 0x7FFF;
+constexpr uint32_t BINDING_KEYBOARD_MASK = (2<<14);
+constexpr uint32_t BINDING_GAMEPAD_MASK  = (2<<14);
+constexpr uint32_t BINDING_CTRL_MASK     = (2<<13);
+constexpr uint32_t BINDING_ALT_MASK      = (2<<12);
+constexpr uint32_t BINDING_BTN_MASK      =  0x7FFF;
 //#define            BINDING_BTN_RSHIFT(n)   ((n)>>8)
 //#define            BINDING_BTN_LSHIFT(n)   ((uint32_t)(n)<<8)
 
-constexpr uint32_t BINDING_KEY_MASK = BINDING_ALT_MASK - 1;
+constexpr uint32_t BINDING_KEY_MASK      = BINDING_ALT_MASK-1;
 
 struct Binding
 {
 	static uint32_t Key(uint32_t val) { return val | BINDING_KEYBOARD_MASK; }
 	static uint32_t Gamepad(uint32_t val) { return val | BINDING_GAMEPAD_MASK; }
 
-	enum BindingMod
-	{
+	enum BindingMod {
 		CTRL = BINDING_CTRL_MASK,
 		ALT  = BINDING_ALT_MASK,
 	};
 
-	Binding(uint32_t prop = 0, uint32_t gprop = 0)
-	    : data(prop)
-	    , data2(gprop)
-	    , pressed(false)
-	{
-	}
+	Binding(uint32_t prop = 0, uint32_t gprop = 0) :
+		data(prop),
+		data2(gprop),
+		pressed(false)
+	{}
 	~Binding() = default;
 
 	bool is_keyboard() const { return (data & BINDING_KEYBOARD_MASK) == BINDING_KEYBOARD_MASK; }
@@ -62,7 +60,6 @@ struct Binding
 
 	std::string name;
 	bool pressed;
-
 private:
 	// TODO: 64 bit variant with ifdef
 	uint32_t data;
@@ -74,7 +71,6 @@ class InputManager
 private:
 	struct _impl;
 	std::unique_ptr<_impl> impl;
-
 public:
 	InputManager();
 	~InputManager() = default;
@@ -90,7 +86,7 @@ public:
 	size_t define_mapping(std::string name, Binding binding);
 
 	bool mapping_pressed(size_t id) const;
-	Binding &mapping_at(size_t id);
+	Binding& mapping_at(size_t id);
 	size_t total_mappings() const;
 
 	unsigned get_mouse_x() const { return m_mouse_x; }
@@ -110,7 +106,6 @@ public:
 	void reset();
 
 	std::string to_string() const;
-
 private:
 	unsigned m_mouse_x, m_mouse_y;
 	int m_mouse_dx, m_mouse_dy;

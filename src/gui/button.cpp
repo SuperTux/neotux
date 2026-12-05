@@ -15,21 +15,18 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "button.hpp"
-
-#include <format>
-
 #include "util/logger.hpp"
 #include "video/font_manager.hpp"
 #include "video/video_system.hpp"
+#include <format>
 
-ButtonWidget::ButtonWidget(const Rectf &props, BoxWidget *widget)
-    : BoxWidget(props)
-    , m_widget(widget)
-{
-}
+ButtonWidget::ButtonWidget(const Rectf& props, BoxWidget *widget) :
+	BoxWidget(props),
+	m_widget(widget)
+{}
 
 void
-ButtonWidget::draw(ViewContext &ctx)
+ButtonWidget::draw(ViewContext& ctx)
 {
 #ifndef NDEBUG
 	if (!m_widget)
@@ -46,16 +43,16 @@ ButtonWidget::update()
 {
 	if (m_widget)
 	{
-		m_widget->left   = left;
-		m_widget->top    = top;
-		m_widget->right  = right;
+		m_widget->left = left;
+		m_widget->top = top;
+		m_widget->right = right;
 		m_widget->bottom = bottom;
 		std::cout << *this << std::endl;
 		m_widget->update();
 	}
 }
 
-Widget *
+Widget*
 ButtonWidget::construct(SexpElt elt)
 {
 	SexpElt telt;
@@ -65,5 +62,5 @@ ButtonWidget::construct(SexpElt elt)
 	if (elt.is_list())
 		widget = Widget::create(elt);
 
-	return new ButtonWidget(props, reinterpret_cast<ButtonWidget *>(widget));
+	return new ButtonWidget(props, reinterpret_cast<ButtonWidget*>(widget));
 }

@@ -15,30 +15,30 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "tile_chunk.hpp"
-
+#include "thread_worker.hpp"
+#include "tiles_reader.hpp"
+#include "video/sdl/surface_blitter.hpp"
+#include "video/texture_manager.hpp"
+#include "tilemap.hpp"
 #include <atomic>
 #include <stdexcept>
 #include <thread>
 
-#include "thread_worker.hpp"
-#include "tilemap.hpp"
-#include "tiles_reader.hpp"
-#include "video/sdl/surface_blitter.hpp"
-#include "video/texture_manager.hpp"
 
-TileChunk::TileChunk()
-    : m_texture(nullptr)
-    , m_tiles()
-    , texture_updating(false)
-    , m_empty(true)
+TileChunk::TileChunk() :
+	m_texture(nullptr),
+	m_tiles(),
+	texture_updating(false),
+	m_empty(true)
 {
+
 }
 
 TileChunk::~TileChunk()
 {
 }
 
-Tile &
+Tile&
 TileChunk::get_tile(uint8_t x, uint8_t y)
 {
 	// TODO bounds checking
@@ -65,26 +65,25 @@ TileChunk::update_texture_worker(Tilemap *parent, ThreadInfo &info)
 	{
 		for (int j = 0; j < CHUNK_SIZE; ++j)
 		{
-			SDL_Rect dest{ i * texture_size, j * texture_size, texture_size, texture_size };
-			try
-			{
-				TileMeta &meta = g_tiles_reader.m_tiles.at(get_tile(i, j).get_id());
+			SDL_Rect dest{i * texture_size, j * texture_size, texture_size, texture_size};
+			try{
+			TileMeta &meta = g_tiles_reader.m_tiles.at(get_tile(i, j).get_id());
 
-				const std::string &img = meta.info->get_image();
-				SDL_Rect src{ (int) meta.x * 32, (int) meta.y * 32, 32, 32 };
-				if (img.empty())
-					continue;
-				TextureRef tile = g_texture_manager.load("images/" + img, true);
+			const std::string &img = meta.info->get_image();
+			SDL_Rect src{(int)meta.x * 32, (int)meta.y * 32, 32, 32};
+			if (img.empty())
+				continue;
+			TextureRef tile = g_texture_manager.load("images/" + img, true);
 #ifndef NDEBUG
-				if (!tile->get_sdl_surface())
-				{
-					Logger::warn(img + " doesn't have an SDL Surface... Expect bad!");
-					continue;
-				}
-#endif
-				parent->m_tileset->blit(tile->get_sdl_surface(), src, dest);
-			} catch (const std::out_of_range &)
+			if (!tile->get_sdl_surface())
 			{
+				Logger::warn(img + " doesn't have an SDL Surface... Expect bad!");
+				continue;
+			}
+#endif
+			parent->m_tileset->blit(tile->get_sdl_surface(), src, dest);
+			}
+			catch (const std::out_of_range&) {
 				continue;
 			}
 		}
@@ -103,8 +102,7 @@ TileChunk::update_texture(Tilemap *parent)
 	{
 		if (!texture_updating)
 		{
-			if (parent->m_threads->spawn(m_thread_id, &TileChunk::update_texture_worker, this,
-			                             parent))
+			if (parent->m_threads->spawn(m_thread_id, &TileChunk::update_texture_worker, this, parent))
 				texture_updating = true;
 		}
 

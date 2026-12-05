@@ -15,17 +15,16 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "bonus_block.hpp"
-
 #include "collision.hpp"
 #include "collision_system.hpp"
 #include "object/player.hpp"
 #include "sector.hpp"
 #include "stats.hpp"
 
-BonusBlock::BonusBlock()
-    : MovingSprite("", "bonusblock")
-    , m_type(Powerup::NONE)
-    , m_activated(false)
+BonusBlock::BonusBlock() :
+	MovingSprite("", "bonusblock"),
+	m_type(Powerup::NONE),
+	m_activated(false)
 {
 	disable_gravity();
 	set_collidable(true);
@@ -44,13 +43,13 @@ BonusBlock::parse_sexp(SexpElt elt)
 	if (telt)
 	{
 		contents = telt.next().get_value();
-		m_type   = Powerup::EGG;
+		m_type = Powerup::EGG;
 	}
 
 	return MovingSprite::parse_sexp(elt);
 }
 
-GameObject *
+GameObject*
 BonusBlock::construct(SexpElt elt)
 {
 	BonusBlock *that = new BonusBlock();
@@ -67,7 +66,7 @@ BonusBlock::update(Sector &sector, Tilemap &tilemap)
 void
 BonusBlock::on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide)
 {
-	Player *player = dynamic_cast<Player *>(&obj);
+	Player *player = dynamic_cast<Player*>(&obj);
 	if (!player)
 		return;
 
@@ -80,7 +79,8 @@ BonusBlock::on_collision(Sector &sector, MovingObject &obj, Collision::CollideIn
 			Powerup *powerup = new Powerup(m_type);
 			powerup->move_to(m_rect.left, m_rect.top - m_rect.get_height());
 			sector.add_object(powerup);
-		} else
+		}
+		else
 		{
 			g_stats.bump_coins();
 		}

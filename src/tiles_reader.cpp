@@ -14,19 +14,16 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "tiles_reader.hpp"
-
 #include <format>
-
+#include "tiles_reader.hpp"
 #include "util/filesystem.hpp"
 #include "util/logger.hpp"
 
 TilesReader g_tiles_reader{};
 
-TilesReader::TilesReader()
-    : m_parser()
-{
-}
+TilesReader::TilesReader() :
+	m_parser()
+{}
 
 void
 TilesReader::reset()
@@ -62,11 +59,11 @@ TilesReader::open(std::string filename)
 			TileInfo *tileinfo;
 			std::vector<std::string> image;
 			uint16_t attrs = 0;
-			int fps        = -1;
+			int fps = -1;
 			if (elt.get_value() == "tile")
 			{
 				TileInfo::id_t id = 0;
-				telt              = elt.find_car("id");
+				telt = elt.find_car("id");
 				if (telt)
 					id = telt.next().get_int();
 
@@ -90,12 +87,17 @@ TilesReader::open(std::string filename)
 					if (telt.next() && telt.next().get_value() == "#t")
 						attrs |= TileMeta::SOLID;
 
-				tileinfo = new TileInfo(Size(1, 1), image, fps, Timer((1.0 / fps) * 1000, -1));
+				tileinfo = new TileInfo(
+					Size(1,1),
+					image,
+					fps,
+				    Timer((1.0/fps)*1000, -1));
 				// This manages memory instead
 				m_tileinfo.push_back(std::unique_ptr<TileInfo>(tileinfo));
-				m_tiles.emplace(id, TileMeta{ 0, 0, tileinfo, attrs });
+				m_tiles.emplace(id, TileMeta{0, 0, tileinfo, attrs});
 
-			} else if (elt.get_value() == "tiles")
+			}
+			else if (elt.get_value() == "tiles")
 			{
 				long width = 0, height = 0;
 				telt = elt.find_car("width");
@@ -129,14 +131,18 @@ TilesReader::open(std::string filename)
 
 				telt_datas = elt.find_car("datas");
 
-				tileinfo = new TileInfo(Size(width, height), image, fps,
-				                        Timer((1.0 / fps) * 1000, -1));
+				tileinfo = new TileInfo(
+					Size(width, height),
+					image,
+					fps,
+				    Timer((1.0/fps) * 1000, -1)
+				);
 				// This manages memory instead
 				m_tileinfo.push_back(std::unique_ptr<TileInfo>(tileinfo));
 
 				for (int i = 0; telt_ids.next_inplace() && telt_attr.next_inplace(); ++i)
 				{
-					uint16_t attr  = telt_attr.get_int();
+					uint16_t attr = telt_attr.get_int();
 					uint16_t datas = 0;
 					if (telt_datas)
 					{
@@ -150,7 +156,7 @@ TilesReader::open(std::string filename)
 					unsigned y = i / width;
 					//std::cout << std::format("x: {} | y: {} | {}", x, y, id) << std::endl;
 
-					m_tiles.emplace(id, TileMeta{ x, y, tileinfo, attr, datas });
+					m_tiles.emplace(id, TileMeta{x, y, tileinfo, attr, datas});
 				}
 			}
 		}

@@ -15,17 +15,16 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "coin.hpp"
-
 #include "collision.hpp"
 #include "collision_system.hpp"
 #include "object/player.hpp"
 #include "stats.hpp"
 #include "video/painter.hpp"
 
-Coin::Coin()
-    : MovingSprite("", "old-bag")
-    , m_just_collected(false)
-    , m_collected_timer(300.0, 1)
+Coin::Coin() :
+	MovingSprite("", "old-bag"),
+	m_just_collected(false),
+	m_collected_timer(300.0, 1)
 {
 	disable_gravity();
 	set_collidable(false);
@@ -33,7 +32,7 @@ Coin::Coin()
 	set_action("normal");
 }
 
-GameObject *
+GameObject*
 Coin::construct(SexpElt elt)
 {
 	Coin *that = new Coin();
@@ -44,7 +43,7 @@ Coin::construct(SexpElt elt)
 void
 Coin::on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide)
 {
-	if (!dynamic_cast<Player *>(&obj))
+	if (!dynamic_cast<Player*>(&obj))
 		return;
 
 	if (!m_just_collected)

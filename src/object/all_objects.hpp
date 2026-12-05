@@ -18,17 +18,16 @@
 #define ALL_OBJECTS_HPP
 
 #include "object/bonus_block.hpp"
+#include "object/mriceblock.hpp"
+#include "object/snowball.hpp"
+#include "object/spiky.hpp"
 #include "object/coin.hpp"
 #include "object/game_object.hpp"
-#include "object/mriceblock.hpp"
 #include "object/player.hpp"
 #include "object/retro/retro_brick.hpp"
 #include "object/retro/retro_player.hpp"
-#include "object/snowball.hpp"
-#include "object/spiky.hpp"
 
-static void
-init_all_objects()
+static void init_all_objects()
 {
 	GameObject::register_object<Coin>();
 	GameObject::register_object<MrIceBlock>();

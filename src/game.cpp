@@ -14,20 +14,18 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "game.hpp"
-
-#include <format>
 #include <optional>
 #include <util/logger.hpp>
-
-#include "camera.hpp"
+#include <format>
 #include "config.h"
+#include "game.hpp"
+#include "camera.hpp"
 #include "gui/box.hpp"
 #include "gui/container.hpp"
-#include "gui/gui_reader.hpp"
 #include "input_manager.hpp"
 #include "level_reader.hpp"
 #include "tiles_reader.hpp"
+#include "gui/gui_reader.hpp"
 #include "util/filesystem.hpp"
 #include "video/sdl/painter.hpp"
 #include "video/sdl/sdl_video_system.hpp"
@@ -35,18 +33,17 @@
 #ifdef NEOTUX_BGFX
 #include "video/bgfx/bgfx_video_system.hpp"
 #endif
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_events.h>
-
-#include "settings.hpp"
 #include "video/texture_manager.hpp"
 #include "video/video_system.hpp"
+#include "settings.hpp"
+#include <SDL3/SDL_events.h>
+#include <SDL3/SDL.h>
 
-std::unique_ptr<Game> g_game{ nullptr };
+std::unique_ptr<Game> g_game{nullptr};
 double g_dtime = 0;
 
-Game::Game()
-    : m_quit(false)
+Game::Game() :
+	m_quit(false)
 {
 	init_video_system();
 
@@ -57,6 +54,7 @@ Game::Game()
 void
 Game::update()
 {
+
 }
 
 void
@@ -91,10 +89,9 @@ Game::run()
 {
 	std::cout << " !!! NOTE !!! \n\n"
 	             "   Please start Supertux with `--test everything` or your test of choice.\n"
-	             "   The core game loop has not been worked on yet.\n"
-	             "\n"
-	             " Cheers, Swagbro."
-	          << std::endl;
+				 "   The core game loop has not been worked on yet.\n"
+				 "\n"
+				 " Cheers, Swagbro." << std::endl;
 }
 
 void
@@ -107,16 +104,17 @@ Game::handle_events()
 	{
 		switch (ev.type)
 		{
-		case SDL_EVENT_QUIT:
-			m_quit = true;
-			break;
-		case SDL_EVENT_WINDOW_RESIZED:
-		{
-			g_video_system->on_resize(ev.window.data1, ev.window.data2);
-			g_rtcontext.width  = ev.window.data1;
-			g_rtcontext.height = ev.window.data2;
-		}
+			case SDL_EVENT_QUIT:
+				m_quit = true;
+				break;
+			case SDL_EVENT_WINDOW_RESIZED:
+			{
+				g_video_system->on_resize(ev.window.data1, ev.window.data2);
+				g_rtcontext.width  = ev.window.data1;
+				g_rtcontext.height = ev.window.data2;
+			}
 		}
 		g_input_manager.handle_event(ev);
 	}
+
 }

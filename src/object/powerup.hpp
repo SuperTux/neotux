@@ -31,20 +31,17 @@ public:
 		COFFEE,
 		HERRING
 	};
-
 public:
 	Powerup(enum PowerupType type);
 	virtual ~Powerup() = default;
 
 	static std::string_view class_id() { return "powerup"; }
-	static GameObject *construct(SexpElt elt);
+	static GameObject* construct(SexpElt elt);
 
-	void on_collision(Sector &sector, MovingObject &obj,
-	                  Collision::CollideInfo<float> collide) override;
+	void on_collision(Sector &sector, MovingObject &obj, Collision::CollideInfo<float> collide) override;
 
 	void update(Sector &sector, Tilemap &tilemap) override;
 	void draw() override;
-
 private:
 	bool m_dir;
 	Timer m_popout_timer;

@@ -14,17 +14,15 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+#include <format>
+#include "util/logger.hpp"
 #include "level.hpp"
 
-#include <format>
-
-#include "util/logger.hpp"
-
-Level::Level(SexpElt root)
-    : m_sectors()
-    , m_name()
-    , m_author()
-    , m_license()
+Level::Level(SexpElt root) :
+	m_sectors(),
+	m_name(),
+	m_author(),
+	m_license()
 {
 	SexpElt elt;
 
@@ -65,13 +63,13 @@ Level::Level(SexpElt root)
 void
 Level::update()
 {
-	for (Sector &sector : m_sectors)
+	for (Sector& sector : m_sectors)
 		sector.update();
 }
 
 void
 Level::draw()
 {
-	for (Sector &sector : m_sectors)
+	for (Sector& sector : m_sectors)
 		sector.draw();
 }

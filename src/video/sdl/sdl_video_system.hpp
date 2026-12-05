@@ -17,14 +17,12 @@
 #ifndef HEADER_SUPERTUX_VIDEO_SDL_SDL_VIDEO_SYSTEM_HPP
 #define HEADER_SUPERTUX_VIDEO_SDL_SDL_VIDEO_SYSTEM_HPP
 
-#include <SDL3/SDL.h>
-
 #include <string>
-#include <string_view>
 #include <vector>
-
-#include "../video_system.hpp"
+#include <string_view>
+#include <SDL3/SDL.h>
 #include "math/size.hpp"
+#include "../video_system.hpp"
 //#include "video/sampler.hpp"
 //#include "video/texture_ptr.hpp"
 
@@ -37,12 +35,12 @@ class Viewport;
 
 class SDLVideoSystem : public VideoSystem
 {
+
 public:
 	SDLVideoSystem();
 	virtual ~SDLVideoSystem();
 
-	//virtual TexturePtr new_texture(const SDL_Surface& image, const Sampler& sampler = Sampler()) =
-	//0;
+	//virtual TexturePtr new_texture(const SDL_Surface& image, const Sampler& sampler = Sampler()) = 0;
 
 	Backend get_video_system() const;
 	void apply_config() {};
@@ -52,8 +50,8 @@ public:
 
 	void set_vsync(int mode) {};
 	int get_vsync() const { return 0; /*temp*/ };
-	void set_title(const std::string &title) {};
-	void set_icon(const SDL_Surface &icon) {};
+	void set_title(const std::string& title) {};
+	void set_icon(const SDL_Surface& icon) {};
 	//SDLSurfacePtr make_screenshot() {};
 
 	void shutdown();
@@ -64,8 +62,8 @@ public:
 	void init();
 
 private:
-	SDLVideoSystem(const SDLVideoSystem &)            = delete;
-	SDLVideoSystem &operator=(const SDLVideoSystem &) = delete;
+	SDLVideoSystem(const SDLVideoSystem&) = delete;
+	SDLVideoSystem& operator=(const SDLVideoSystem&) = delete;
 };
 
 #endif

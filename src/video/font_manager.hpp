@@ -17,27 +17,24 @@
 #ifndef SUPERTUX_SRC_VIDEO_FONT_MANAGER_HPP
 #define SUPERTUX_SRC_VIDEO_FONT_MANAGER_HPP
 
-#include <algorithm>
-#include <string>
-#include <unordered_map>
-#include <vector>
-
 #include "video/font_cache.hpp"
 #include "video/texture.hpp"
+#include <unordered_map>
+#include <algorithm>
+#include <string>
+#include <vector>
 
 struct FontManagerItem
 {
-	FontManagerItem(std::string font_name)
-	    : font_name{ font_name }
-	    , fonts{}
-	{
-	}
+	FontManagerItem(std::string font_name) :
+		font_name{font_name},
+		fonts{}
+	{}
 
-	FontManagerItem(FontManagerItem &&other) noexcept
-	    : font_name(std::move(other.font_name))
-	    , fonts(std::move(other.fonts))
-	{
-	}
+	FontManagerItem(FontManagerItem&& other) noexcept :
+		font_name(std::move(other.font_name)),
+		fonts(std::move(other.fonts))
+	{}
 
 	std::string font_name;
 	std::unordered_map<int, std::unique_ptr<FontCache>> fonts;
@@ -46,7 +43,7 @@ struct FontManagerItem
 class FontManager
 {
 public:
-	FontManager()  = default;
+	FontManager() = default;
 	~FontManager() = default;
 
 	static void load_builtin_fonts();
@@ -54,7 +51,6 @@ public:
 	int load_font(std::string name);
 	TextureRef load(int font_id, int font_size, const std::string &message, SDL_Color color);
 	bool try_gc_all();
-
 private:
 	void try_create(int font_id, int font_size);
 	std::vector<FontManagerItem> m_fonts;

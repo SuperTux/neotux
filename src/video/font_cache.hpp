@@ -17,10 +17,9 @@
 #ifndef SUPERTUX_SRC_VIDEO_FONT_CACHE_HPP
 #define SUPERTUX_SRC_VIDEO_FONT_CACHE_HPP
 
-#include <unordered_map>
-
-#include "sdl/ttf_font.hpp"
 #include "texture.hpp"
+#include <unordered_map>
+#include "sdl/ttf_font.hpp"
 
 class FontCache
 {
@@ -30,7 +29,6 @@ public:
 
 	TextureRef load(const std::string &message, SDL_Color color);
 	bool try_gc();
-
 private:
 	TTFFont m_font;
 	std::unordered_map<std::string /*message*/, std::unique_ptr<Texture>> m_strings;

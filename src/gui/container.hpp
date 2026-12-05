@@ -17,9 +17,8 @@
 #ifndef SUPERTUX_SRC_GUI_CONTAINER_HPP
 #define SUPERTUX_SRC_GUI_CONTAINER_HPP
 
-#include <memory>
 #include <vector>
-
+#include <memory>
 #include "gui/box.hpp"
 
 class ContainerWidget : public BoxWidget
@@ -31,11 +30,12 @@ public:
 	static std::string_view class_id() { return "container"; }
 	std::string_view obj_name() override { return "Container"; }
 
-	static Widget *construct(SexpElt elt);
+	static Widget* construct(SexpElt elt);
+
 
 	void add(BoxWidget *box);
 
-	virtual void draw(ViewContext &) override;
+	virtual void draw(ViewContext&) override;
 	virtual void update() override;
 
 private:

@@ -31,7 +31,6 @@ struct Stats
 	int lives;
 	int coins;
 	int time;
-
 private:
 	Timer m_timer;
 };

@@ -18,20 +18,19 @@
 #define SUPERTUX_SRC_GUI_WIDGET_HPP
 
 #include <functional>
-
 #include "util/sexp.hpp"
 
 struct ViewContext;
 struct Widget;
 struct SDL_Color;
-extern std::unordered_map<std::string_view, std::function<Widget *(SexpElt)>> _registered_widgets;
+extern std::unordered_map<std::string_view, std::function<Widget*(SexpElt)>> _registered_widgets;
 
 class Widget
 {
 public:
-	using factory_functor = std::function<Widget *(SexpElt)>;
+	using factory_functor = std::function<Widget*(SexpElt)>;
 
-	Widget()          = default;
+	Widget() = default;
 	virtual ~Widget() = default;
 
 	static std::string_view class_id() { return "widget"; }
@@ -41,7 +40,7 @@ public:
 	static void parse_color(SDL_Color &color, SexpElt elt);
 
 	// factory stuff
-	template<typename T>
+	template <typename T>
 	static void register_widget()
 	{
 		std::string_view id = T::class_id();
@@ -49,11 +48,11 @@ public:
 	}
 
 	static factory_functor get_widget_cstor(const std::string &name);
-	static Widget *create(SexpElt elt);
+	static Widget* create(SexpElt elt);
 
 	bool handle_events() { return false; };
-	virtual void draw(ViewContext &) = 0;
-	virtual void update()            = 0;
+	virtual void draw(ViewContext&) = 0;
+	virtual void update() = 0;
 
 	virtual bool on_mouse_button_up() { return false; }
 	virtual bool on_mouse_button_down() { return false; }
@@ -62,5 +61,6 @@ public:
 	virtual bool on_key_up() { return false; }
 	virtual bool on_key_down() { return false; }
 };
+
 
 #endif

@@ -19,14 +19,13 @@
 
 #include <unordered_map>
 
-template<typename T>
+template <typename T>
 class SpatialHash
 {
 public:
-	SpatialHash()
-	    : m_hash()
-	{
-	}
+	SpatialHash() :
+		m_hash()
+	{}
 	~SpatialHash() = default;
 
 	void emplace(long x, long y, T t)
@@ -38,9 +37,9 @@ public:
 		m_hash[x].emplace(y, std::move(t));
 	}
 
-	T &get_or_create(long x, long y, T if_not_exists)
+	T& get_or_create(long x, long y, T if_not_exists)
 	{
-		T *t = at(x, y);
+		T* t = at(x, y);
 		if (t)
 			return *t;
 		else
@@ -50,12 +49,12 @@ public:
 		}
 	}
 
-	T *at(long x, long y)
-	try
-	{
+
+	T* at(long x, long y)
+	try {
 		return &m_hash.at(x).at(y);
-	} catch (...)
-	{
+	}
+	catch (...) {
 		return nullptr;
 	}
 

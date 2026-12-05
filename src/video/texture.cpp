@@ -15,28 +15,25 @@
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include "texture.hpp"
-
 #include <SDL3/SDL_surface.h>
 #include <SDL3/SDL_timer.h>
 #include <SDL3_image/SDL_image.h>
-
 #include "sdl_exception.hpp"
 #include "video/sdl/surface_blitter.hpp"
 #include "video/sdl/texture.hpp"
 #include "video/video_system.hpp"
 
-Texture::Texture()
-    : m_time(0)
-    , m_sdl_surface(nullptr, SDL_DestroySurface)
-{
-}
+Texture::Texture() :
+	m_time(0),
+	m_sdl_surface(nullptr, SDL_DestroySurface)
+{}
 
 void
-Texture::load_file(const std::string &filename)
+Texture::load_file(const std::string& filename)
 {
 }
 
-Texture *
+Texture*
 Texture::create(const std::string &filename, bool as_surface)
 {
 	switch (g_video_system->get_video_system())
@@ -46,7 +43,7 @@ Texture::create(const std::string &filename, bool as_surface)
 	}
 }
 
-Texture *
+Texture*
 Texture::create(SDL_Surface *surface, bool destroy_surface, bool keep_surface)
 {
 	switch (g_video_system->get_video_system())
@@ -62,10 +59,10 @@ Texture::poke_last_used()
 	m_time = SDL_GetTicks();
 }
 
-SDL_Surface *
-Texture::create_surface(const std::string &filename)
+SDL_Surface*
+Texture::create_surface(const std::string& filename)
 {
-	SDL_Surface *image = IMG_Load(filename.c_str());
+	SDL_Surface* image = IMG_Load(filename.c_str());
 	if (!image)
 		throw SDLException("IMG_Load");
 	return image;

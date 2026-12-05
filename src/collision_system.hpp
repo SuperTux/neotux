@@ -18,14 +18,13 @@
 #define SUPERTUX_SRC_COLLISION_SYSTEM_HPP
 
 #include <list>
-
 #include "object/moving_object.hpp"
 #include "spatial_hash.hpp"
 
 class CollisionSystem
 {
 public:
-	using object_list_t                     = std::list<MovingObject *>;
+	using object_list_t = std::list<MovingObject*>;
 	static constexpr uint16_t COL_HASH_SIZE = 64;
 	CollisionSystem();
 	~CollisionSystem() = default;
@@ -34,13 +33,12 @@ public:
 	void remove(int x, int y, MovingObject *object, bool dont_remove_bucket = false);
 	void lazy_remove(MovingObject *object);
 
-	const object_list_t *get_objects(int x, int y);
+	const object_list_t* get_objects(int x, int y);
 
 	void register_object(MovingObject *object);
 	//void clear();
 
 	void debug_draw();
-
 private:
 	SpatialHash<object_list_t> m_object_shash;
 };

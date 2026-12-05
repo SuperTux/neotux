@@ -14,19 +14,16 @@
 //  You should have received a copy of the GNU General Public License
 //  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "level_reader.hpp"
-
 #include <format>
-
+#include "level_reader.hpp"
 #include "util/filesystem.hpp"
 #include "util/logger.hpp"
 
-LevelReader::LevelReader()
-    : m_parser()
-{
-}
+LevelReader::LevelReader() :
+	m_parser()
+{}
 
-Level *
+Level*
 LevelReader::open(const std::string &filename)
 {
 	std::string name;
