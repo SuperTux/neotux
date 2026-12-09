@@ -75,6 +75,41 @@ private:
 	int m_index;
 };
 
+template <typename T>
+T bind_function_arg(lua_State* state)
+{}
+
+template <>
+std::string bind_function_arg<std::string>(lua_State* state);
+
+template <typename T>
+void pop_return_arg(lua_State* state, T val)
+{}
+
+template <>
+void pop_return_arg<std::string>(lua_State* state, std::string val);
+
+template <auto Func, typename Return, typename... Args>
+void bind_function_internal(LuaState& state, Return (*)(Args...), std::string func_name)
+{
+	state.pushcfunction([](lua_State *_s)->int {
+		std::tuple<Args...> myargs{ bind_function_arg<Args>(_s)... };
+		auto ret = std::apply(Func, myargs);
+
+		pop_return_arg<Return>(_s, ret);
+		return 1;
+	});
+	state.setglobal(func_name);
+}
+
+template <auto Func>
+void bind_function(LuaState &state, std::string func_name)
+{
+	bind_function_internal<Func>(state, Func, func_name);
+}
+
+#define LUA_BIND_FUNCTION(state, function_name) lua::bind_function<&function_name>(state, #function_name)
+
 #define GEN_LUAFUNC(_ret, _name, ...) inline _ret LuaState::_name (__VA_ARGS__)
 #define GEN_BODY
 #include "gen_luafunc_data.hpp"

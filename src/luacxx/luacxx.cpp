@@ -49,4 +49,17 @@ LuaState::openlibs()
 	luaL_openlibs(_L);
 }
 
+template <>
+std::string bind_function_arg<std::string>(lua_State* _s)
+{
+	std::string res = LuaState{_s}.tostring(-1);
+	return res;
+}
+
+template <>
+void pop_return_arg<std::string>(lua_State* _s, std::string val)
+{
+	LuaState{_s}.pushstring(val.c_str());
+}
+
 } // namespace lua

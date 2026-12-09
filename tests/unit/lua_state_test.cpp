@@ -18,9 +18,11 @@
 #include <iostream>
 #include "luacxx/luacxx.hpp"
 
-void
-doohickey(lua::LuaState state)
+std::string
+another_cfunction(std::string arg)
 {
+	std::cout << "Arg 1 " << arg << std::endl;
+	return "my fun c++ string";
 }
 
 int
@@ -30,7 +32,7 @@ main()
 
 	state.openlibs();
 
-	doohickey(state);
+	// create a cfunction traditionally
 	state.pushcfunction([](lua_State *_s) {
 		lua::LuaState(_s).pushstring("hi");
 		return 1;
@@ -38,10 +40,17 @@ main()
 
 	state.loadstring("return mycoolfunction()..' world'");
 	state.pcall(0, LUA_MULTRET, 0);
-	//state.pcall(0, LUA_MULTRET, 0);
-
-	std::cout << "Got " << state.gettop().tostring() << std::endl;
+	std::cout << "mycoolfunction: Got " << state.tostring(-1) << std::endl;
 	state.pop();
+
+	// create a cfunction from a c++ one
+	LUA_BIND_FUNCTION(state, another_cfunction);
+
+	state.loadstring("return another_cfunction('hellooooooo')");
+	state.pcall(0, LUA_MULTRET, 0);
+	std::cout << "another_cfunction: Got " << state.tostring(-1) << std::endl;
+	state.pop();
+
 
 	return 0;
 }
