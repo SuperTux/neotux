@@ -21,9 +21,28 @@
 std::string
 another_cfunction(std::string arg)
 {
-	std::cout << "Arg 1 " << arg << std::endl;
+	//std::cout << "Arg 1 " << arg << std::endl;
 	return "my fun c++ string";
 }
+
+class Poop
+{
+public:
+	Poop() = default;
+	~Poop() = default;
+
+	std::string
+	unclog(std::string hi)
+	{
+		return "This is my friendly helper from Poop";
+	}
+
+	void
+	register_class(lua::LuaState& state)
+	{
+		state.bind_function<&Poop::unclog>("unclog");
+	}
+};
 
 int
 main()
@@ -44,9 +63,20 @@ main()
 	state.pop();
 
 	// create a cfunction from a c++ one
-	LUA_BIND_FUNCTION(state, another_cfunction);
+	//LUA_BIND_FUNCTION(state, another_cfunction);
+	//state.bind_function("func", &another_cfunction);
+	state.bind_function<&another_cfunction>("another_cfunction");
+
+	// create a class and register from member functions
+	Poop caca;
+	caca.register_class(state);
 
 	state.loadstring("return another_cfunction('hellooooooo')");
+	state.pcall(0, LUA_MULTRET, 0);
+	std::cout << "another_cfunction: Got " << state.tostring(-1) << std::endl;
+	state.pop();
+
+	state.loadstring("return unclog('hi')");
 	state.pcall(0, LUA_MULTRET, 0);
 	std::cout << "another_cfunction: Got " << state.tostring(-1) << std::endl;
 	state.pop();

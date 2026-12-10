@@ -54,7 +54,7 @@ public:
 	void openlibs();
 
 	template <auto Func, typename Return, typename... Args>
-	void bind_function_internal(std::string func_name, Return (*)(Args...))
+	void bind_function_internal(Return (*)(Args...), std::string func_name)
 	{
 		pushcfunction([](lua_State *_s)->int {
 			std::tuple<Args...> myargs{ bind_function_arg<Args>(_s)... };
@@ -66,10 +66,25 @@ public:
 		setglobal(func_name);
 	}
 
+	template <auto Func, typename Return, typename Object, typename... Args>
+	void bind_function_internal(Return (Object::*)(Args...), std::string func_name)
+	{
+		pushcfunction([](lua_State *_s)->int {
+			// TODO Object* must be an actual object :^)
+			std::tuple<Object*, Args...> myargs{ (Object*)nullptr, bind_function_arg<Args>(_s)... };
+			auto ret = std::apply(Func, myargs);
+
+			pop_return_arg<Return>(_s, ret);
+			return 1;
+		});
+		setglobal(func_name);
+	}
+
+
 	template <auto Func>
 	void bind_function(std::string func_name)
 	{
-		bind_function_internal<Func>(func_name, Func);
+		bind_function_internal<Func>(Func, func_name);
 	}
 
 #define GEN_LUAFUNC(_ret, _name, ...) _ret _name (__VA_ARGS__);
