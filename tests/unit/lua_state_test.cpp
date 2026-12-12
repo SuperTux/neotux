@@ -16,13 +16,19 @@
 
 #include <cassert>
 #include <iostream>
+#include <string>
 #include "luacxx/luacxx.hpp"
 
 std::string
-another_cfunction(std::string arg)
+another_cfunction(std::string arg, int x)
 {
 	//std::cout << "Arg 1 " << arg << std::endl;
-	return "my fun c++ string";
+	return "my fun c++ string with " + std::to_string(x);
+}
+
+void
+empty()
+{
 }
 
 class Poop
@@ -31,16 +37,24 @@ public:
 	Poop() = default;
 	~Poop() = default;
 
-	std::string
+	double
 	unclog(std::string hi)
 	{
-		return "This is my friendly helper from Poop";
+		std::cout << "This is my friendly helper from Poop" << std::endl;
+		return 42.1;
+	}
+
+	void
+	empty()
+	{
+		// Just like life
 	}
 
 	void
 	register_class(lua::LuaState& state)
 	{
-		state.bind_function<&Poop::unclog>("unclog");
+		state.bind_function<&Poop::unclog>().setglobal("unclog");
+		state.bind_function<&Poop::empty>().setglobal("empty");
 	}
 };
 
@@ -55,7 +69,8 @@ main()
 	state.pushcfunction([](lua_State *_s) {
 		lua::LuaState(_s).pushstring("hi");
 		return 1;
-	}).setglobal("mycoolfunction");
+	});
+	state.setglobal("mycoolfunction");
 
 	state.loadstring("return mycoolfunction()..' world'");
 	state.pcall(0, LUA_MULTRET, 0);
@@ -63,23 +78,23 @@ main()
 	state.pop();
 
 	// create a cfunction from a c++ one
-	//LUA_BIND_FUNCTION(state, another_cfunction);
-	//state.bind_function("func", &another_cfunction);
-	state.bind_function<&another_cfunction>("another_cfunction");
+	state.bind_function<&empty>().setglobal("empty");
+	state.bind_function<&another_cfunction>().setglobal("another_cfunction");
+
+	state.loadstring("return another_cfunction('hellooooooo', 42)");
+	state.pcall(0, LUA_MULTRET, 0);
+	std::cout << "another_cfunction: Got " << state.tostring(-1) << std::endl;
+	state.pop();
 
 	// create a class and register from member functions
 	Poop caca;
 	caca.register_class(state);
 
-	state.loadstring("return another_cfunction('hellooooooo')");
-	state.pcall(0, LUA_MULTRET, 0);
-	std::cout << "another_cfunction: Got " << state.tostring(-1) << std::endl;
-	state.pop();
-
 	state.loadstring("return unclog('hi')");
 	state.pcall(0, LUA_MULTRET, 0);
-	std::cout << "another_cfunction: Got " << state.tostring(-1) << std::endl;
+	std::cout << "unclog: Got " << state.tostring(-1) << std::endl;
 	state.pop();
+
 
 
 	return 0;

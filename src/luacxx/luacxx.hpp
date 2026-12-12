@@ -18,6 +18,7 @@
 
 #include "config.h"
 
+#include <type_traits>
 #include <memory>
 #include <lua.hpp>
 
@@ -26,17 +27,35 @@ namespace lua
 
 template <typename T>
 T bind_function_arg(lua_State* state)
-{}
+{
+	static_assert(not true, "Not to be called!");
+}
 
 template <>
 std::string bind_function_arg<std::string>(lua_State* state);
+template <>
+int bind_function_arg<int>(lua_State* state);
+// note that we don't handle lua_Number, since we cast it down to that anyway
+template <>
+float bind_function_arg<float>(lua_State* state);
+template <>
+double bind_function_arg<double>(lua_State* state);
 
 template <typename T>
-void pop_return_arg(lua_State* state, T val)
-{}
+void pop_return_arg(lua_State* state, T&& val)
+{
+	static_assert(not true, "Not to be called!");
+}
 
 template <>
-void pop_return_arg<std::string>(lua_State* state, std::string val);
+void pop_return_arg<std::string>(lua_State* state, std::string&& val);
+template <>
+void pop_return_arg<int>(lua_State* state, int&& val);
+// note that we don't handle lua_Number, since we cast it down to that anyway
+template <>
+void pop_return_arg<float>(lua_State* state, float&& val);
+template <>
+void pop_return_arg<double>(lua_State* state, double&& val);
 
 class LuaState;
 class LuaStateIndex;
@@ -54,37 +73,43 @@ public:
 	void openlibs();
 
 	template <auto Func, typename Return, typename... Args>
-	void bind_function_internal(Return (*)(Args...), std::string func_name)
+	void bind_function_internal(Return (*)(Args...))
 	{
 		pushcfunction([](lua_State *_s)->int {
 			std::tuple<Args...> myargs{ bind_function_arg<Args>(_s)... };
-			auto ret = std::apply(Func, myargs);
-
-			pop_return_arg<Return>(_s, ret);
+			if constexpr (std::is_void_v<Return>)
+				std::apply(Func, std::move(myargs));
+			else
+			{
+				auto ret = std::apply(Func, std::move(myargs));
+				pop_return_arg<Return>(_s, std::move(ret));
+			}
 			return 1;
 		});
-		setglobal(func_name);
 	}
 
 	template <auto Func, typename Return, typename Object, typename... Args>
-	void bind_function_internal(Return (Object::*)(Args...), std::string func_name)
+	void bind_function_internal(Return (Object::*)(Args...))
 	{
 		pushcfunction([](lua_State *_s)->int {
 			// TODO Object* must be an actual object :^)
 			std::tuple<Object*, Args...> myargs{ (Object*)nullptr, bind_function_arg<Args>(_s)... };
-			auto ret = std::apply(Func, myargs);
-
-			pop_return_arg<Return>(_s, ret);
+			if constexpr (std::is_void_v<Return>)
+				std::apply(Func, std::move(myargs));
+			else
+			{
+				auto ret = std::apply(Func, std::move(myargs));
+				pop_return_arg<Return>(_s, std::move(ret));
+			}
 			return 1;
 		});
-		setglobal(func_name);
 	}
 
-
 	template <auto Func>
-	void bind_function(std::string func_name)
+	LuaState bind_function()
 	{
-		bind_function_internal<Func>(Func, func_name);
+		bind_function_internal<Func>(Func);
+		return LuaState{*this};
 	}
 
 #define GEN_LUAFUNC(_ret, _name, ...) _ret _name (__VA_ARGS__);
@@ -122,8 +147,6 @@ public:
 private:
 	int m_index;
 };
-
-//#define LUA_BIND_FUNCTION(function_name) <function_name>(#function_name);
 
 #define GEN_LUAFUNC(_ret, _name, ...) inline _ret LuaState::_name (__VA_ARGS__)
 #define GEN_BODY

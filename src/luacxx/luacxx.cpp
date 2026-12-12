@@ -52,14 +52,54 @@ LuaState::openlibs()
 template <>
 std::string bind_function_arg<std::string>(lua_State* _s)
 {
-	std::string res = LuaState{_s}.tostring(-1);
-	return res;
+	auto val = LuaState{_s}.tostring(-1);
+	return val;
 }
 
 template <>
-void pop_return_arg<std::string>(lua_State* _s, std::string val)
+int bind_function_arg<int>(lua_State* _s)
+{
+	auto val = LuaState{_s}.tointeger(-1);
+	return val;
+}
+
+template <>
+float bind_function_arg<float>(lua_State* _s)
+{
+	auto val = LuaState{_s}.tonumber(-1);
+	return val;
+}
+
+template <>
+double bind_function_arg<double>(lua_State* _s)
+{
+	auto val = LuaState{_s}.tonumber(-1);
+	return val;
+}
+
+template <>
+void pop_return_arg<std::string>(lua_State* _s, std::string&& val)
 {
 	LuaState{_s}.pushstring(val.c_str());
+}
+
+template <>
+void pop_return_arg<int>(lua_State* _s, int&& val)
+{
+	LuaState{_s}.pushinteger(val);
+}
+
+// we don't need any fancy compile-time checks-- they just cast to lua_Number
+template <>
+void pop_return_arg<float>(lua_State* _s, float&& val)
+{
+	LuaState{_s}.pushnumber(static_cast<float>(val));
+}
+
+template <>
+void pop_return_arg<double>(lua_State* _s, double&& val)
+{
+	LuaState{_s}.pushnumber(static_cast<double>(val));
 }
 
 } // namespace lua
