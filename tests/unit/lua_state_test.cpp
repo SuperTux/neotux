@@ -37,17 +37,17 @@ public:
 	Poop() = default;
 	~Poop() = default;
 
-	double
+	char
 	unclog(std::string hi)
 	{
 		std::cout << "This is my friendly helper from Poop" << std::endl;
-		return 42.1;
+		return 12;
 	}
 
 	void
 	empty()
 	{
-		// Just like life
+
 	}
 
 	void
@@ -94,8 +94,6 @@ main()
 	state.pcall(0, LUA_MULTRET, 0);
 	std::cout << "unclog: Got " << state.tostring(-1) << std::endl;
 	state.pop();
-
-
 
 	return 0;
 }

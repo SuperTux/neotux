@@ -21,6 +21,7 @@
 #include <type_traits>
 #include <memory>
 #include <lua.hpp>
+#include <concepts>
 
 namespace lua
 {
@@ -33,29 +34,43 @@ T bind_function_arg(lua_State* state)
 
 template <>
 std::string bind_function_arg<std::string>(lua_State* state);
-template <>
-int bind_function_arg<int>(lua_State* state);
-// note that we don't handle lua_Number, since we cast it down to that anyway
-template <>
-float bind_function_arg<float>(lua_State* state);
-template <>
-double bind_function_arg<double>(lua_State* state);
+template <std::integral T>
+T bind_function_arg(lua_State* _s)
+{
+	auto val = lua_tointeger(_s, -1);
+	return val;
+}
 
+template <std::floating_point T>
+T bind_function_arg(lua_State *_s)
+{
+	auto val = lua_tonumber(_s, -1);
+	return val;
+}
+
+// return argument from c++ which we push onto lua stack
 template <typename T>
 void pop_return_arg(lua_State* state, T&& val)
 {
 	static_assert(not true, "Not to be called!");
 }
 
+template <std::integral T>
+void pop_return_arg(lua_State* _s, T&& val)
+{
+	lua_pushinteger(_s, val);
+}
+
+// we don't need any fancy compile-time checks-- they just cast to lua_Number
+template <std::floating_point T>
+void pop_return_arg(lua_State* _s, T&& val)
+{
+	lua_pushnumber(_s, val);
+}
+
 template <>
 void pop_return_arg<std::string>(lua_State* state, std::string&& val);
-template <>
-void pop_return_arg<int>(lua_State* state, int&& val);
 // note that we don't handle lua_Number, since we cast it down to that anyway
-template <>
-void pop_return_arg<float>(lua_State* state, float&& val);
-template <>
-void pop_return_arg<double>(lua_State* state, double&& val);
 
 class LuaState;
 class LuaStateIndex;
