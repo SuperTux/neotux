@@ -87,6 +87,25 @@ public:
 
 	void openlibs();
 
+	template <typename Object>
+	int getmetatable()
+	{
+		if constexpr (std::is_same_v<std::decay_t<decltype(Object::metatable)>, std::string_view>)
+			return getmetatable(Object::metatable.data());
+		else // lazy: just assume char const* :S
+			return getmetatable(Object::metatable);
+	}
+
+
+	template <typename Object>
+	int newmetatable()
+	{
+		if constexpr (std::is_same_v<std::decay_t<decltype(Object::metatable)>, std::string_view>)
+			return newmetatable(Object::metatable.data());
+		else // lazy: just assume char const* :S
+			return newmetatable(Object::metatable);
+	}
+
 	template <auto Func, typename Return, typename... Args>
 	void bind_function_internal(Return (*)(Args...))
 	{
@@ -124,6 +143,28 @@ public:
 	LuaState bind_function()
 	{
 		bind_function_internal<Func>(Func);
+		return LuaState{*this};
+	}
+
+
+	// allocates a userdata and binds the constructo
+	template <typename Object, typename... Args>
+	LuaState bind_function()
+	{
+		pushcfunction([](lua_State *_s)->int {
+			std::tuple<Args...> myargs{ bind_function_arg<Args>(_s)... };
+			void *data = lua_newuserdatauv(_s, sizeof(Object), 0);
+			new(data) Object(std::forward<Args>(myargs)...);
+
+			if constexpr (std::is_same_v<std::decay_t<decltype(Object::metatable)>, std::string_view>)
+				luaL_getmetatable(_s, Object::metatable.data());
+			else // lazy: just assume char const* :S
+				luaL_getmetatable(_s, Object::metatable);
+
+			lua_setmetatable(_s, -2);
+
+			return 1;
+		});
 		return LuaState{*this};
 	}
 

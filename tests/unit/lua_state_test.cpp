@@ -34,7 +34,10 @@ empty()
 class Poop
 {
 public:
+	static constexpr std::string_view metatable = "PoopTable";
+public:
 	Poop() = default;
+
 	~Poop() = default;
 
 	char
@@ -53,8 +56,18 @@ public:
 	void
 	register_class(lua::LuaState& state)
 	{
-		state.bind_function<&Poop::unclog>().setglobal("unclog");
-		state.bind_function<&Poop::empty>().setglobal("empty");
+		int mt = state.newmetatable<Poop>();
+
+		state.pushstring("__index");
+		state.pushvalue(-2);
+		state.rawset(-3);
+
+		state.bind_function<Poop>().setfield(mt, "new");
+
+		state.bind_function<&Poop::unclog>().setfield(mt, "unclog");
+		state.bind_function<&Poop::empty>().setfield(mt, "empty");
+
+		state.setglobal("Poop");
 	}
 };
 
@@ -90,9 +103,13 @@ main()
 	Poop caca;
 	caca.register_class(state);
 
-	state.loadstring("return unclog('hi')");
-	state.pcall(0, LUA_MULTRET, 0);
-	std::cout << "unclog: Got " << state.tostring(-1) << std::endl;
+	state.loadstring("local poop = Poop.new(); return poop:unclog('hello')");
+	if (state.pcall(0, LUA_MULTRET, 0) != LUA_OK)
+	{
+		std::cerr << state.tostring(-1) << std::endl;
+		return 1;
+	}
+	std::cout << "unclog: Got " << state.tointeger(-1) << std::endl;
 	state.pop();
 
 	return 0;
