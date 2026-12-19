@@ -49,6 +49,14 @@ LuaState::openlibs()
 	luaL_openlibs(_L);
 }
 
+void
+LuaState::rawset(const std::string& key, lua::copy copy)
+{
+	pushstring(key);
+	pushvalue(copy.index);
+	rawset(-3);
+}
+
 template <>
 std::string bind_function_arg<std::string>(lua_State* _s)
 {

@@ -26,6 +26,12 @@
 namespace lua
 {
 
+struct copy
+{
+	explicit copy(int idx) :index{idx} {}
+	int index;
+};
+
 template <typename T>
 T bind_function_arg(lua_State* state)
 {
@@ -86,6 +92,24 @@ public:
 	~LuaState() = default;
 
 	void openlibs();
+
+	void rawset(const std::string& key, lua::copy x);
+
+	template <std::integral T>
+	void rawset(const std::string& key, T x)
+	{
+		pushstring(key);
+		pushinteger(x);
+		rawset(-3);
+	}
+
+	template <std::floating_point T>
+	void rawset(const std::string& key, T x)
+	{
+		pushstring(key);
+		pushnumber(x);
+		rawset(-3);
+	}
 
 	template <typename Object>
 	int getmetatable()

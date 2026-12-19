@@ -58,9 +58,7 @@ public:
 	{
 		int mt = state.newmetatable<Poop>();
 
-		state.pushstring("__index");
-		state.pushvalue(-2);
-		state.rawset(-3);
+		state.rawset("__index", lua::copy(mt));
 
 		state.bind_function<Poop>().setfield(mt, "new");
 
