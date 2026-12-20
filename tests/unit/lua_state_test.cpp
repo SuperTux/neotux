@@ -101,13 +101,13 @@ main()
 	Poop caca;
 	caca.register_class(state);
 
-	state.loadstring("local poop = Poop.new(); return poop:unclog('hello')");
+	state.loadstring("local poop = Poop.new(); return poop");
 	if (state.pcall(0, LUA_MULTRET, 0) != LUA_OK)
 	{
 		std::cerr << state.tostring(-1) << std::endl;
 		return 1;
 	}
-	std::cout << "unclog: Got " << state.tointeger(-1) << std::endl;
+	std::cout << "unclog: Got " << state.topointer(-1) << std::endl;
 	state.pop();
 
 	return 0;

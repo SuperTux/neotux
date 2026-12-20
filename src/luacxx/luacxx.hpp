@@ -28,18 +28,27 @@ namespace lua
 
 struct copy
 {
+	//explicit copy(int&& idx) :relative_index{idx} {}
 	explicit copy(int idx) :index{idx} {}
 	int index;
+	//int relative_index;
 };
 
 template <typename T>
 T bind_function_arg(lua_State* state)
 {
-	static_assert(not true, "Not to be called!");
+	if constexpr (std::is_pointer_v<T>)
+	{
+		void* val = const_cast<void*>(lua_topointer(state, -1));
+		return static_cast<T>(val);
+	}
+	else
+		static_assert(not true, "Not to be called!");
 }
 
 template <>
 std::string bind_function_arg<std::string>(lua_State* state);
+
 template <std::integral T>
 T bind_function_arg(lua_State* _s)
 {
@@ -120,7 +129,6 @@ public:
 			return getmetatable(Object::metatable);
 	}
 
-
 	template <typename Object>
 	int newmetatable()
 	{
@@ -176,9 +184,8 @@ public:
 	LuaState bind_function()
 	{
 		pushcfunction([](lua_State *_s)->int {
-			std::tuple<Args...> myargs{ bind_function_arg<Args>(_s)... };
 			void *data = lua_newuserdatauv(_s, sizeof(Object), 0);
-			new(data) Object(std::forward<Args>(myargs)...);
+			new(data) Object(bind_function_arg<Args>(_s)...);
 
 			if constexpr (std::is_same_v<std::decay_t<decltype(Object::metatable)>, std::string_view>)
 				luaL_getmetatable(_s, Object::metatable.data());
