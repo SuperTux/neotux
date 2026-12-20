@@ -199,6 +199,23 @@ public:
 		return LuaState{*this};
 	}
 
+	// binds an object to light userdata and a metatable
+	template <typename Object>
+	LuaState bind_object(Object& obj)
+	{
+		lua_State *_s = get_state();
+		lua_pushlightuserdata(_s, static_cast<void*>(&obj));
+
+		if constexpr (std::is_same_v<std::decay_t<decltype(Object::metatable)>, std::string_view>)
+			luaL_getmetatable(_s, Object::metatable.data());
+		else // lazy: just assume char const* :S
+			luaL_getmetatable(_s, Object::metatable);
+
+		lua_setmetatable(_s, -2);
+
+		return LuaState{*this};
+	}
+
 #define GEN_LUAFUNC(_ret, _name, ...) _ret _name (__VA_ARGS__);
 #include "gen_luafunc_data.hpp"
 
