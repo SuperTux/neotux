@@ -58,3 +58,14 @@ void
 SDLVideoSystem::shutdown()
 {
 }
+
+void
+SDLVideoSystem::register_object(VideoSystem& that, lua::LuaState& state)
+{
+	VideoSystem::register_object(that, state);
+
+	// functions here
+	state.bind_object(that);
+
+	state.setglobal(VideoSystem::metatable);
+}

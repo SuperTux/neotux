@@ -78,7 +78,22 @@ VideoSystem::get_window_size() const
 	Size size = { };
 	SDL_Window *win = window.m_sdl_window.get();
 	SDL_GetWindowSize(win, &size.width, &size.height);
-	
+
 	return size;
 }
 
+void
+VideoSystem::moo()
+{
+	std::cout << "Moooo!" << std::endl;
+}
+
+void
+VideoSystem::register_object(VideoSystem& that, lua::LuaState& state)
+{
+	int mt = state.newmetatable<VideoSystem>();
+
+	state.rawset("__index", lua::copy(mt));
+
+	state.bind_function<&VideoSystem::moo>().setfield(mt, "moo");
+}

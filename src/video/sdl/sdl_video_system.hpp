@@ -58,6 +58,8 @@ public:
 
 	void do_take_screenshot();
 
+	virtual void register_object(VideoSystem& that, lua::LuaState& state);
+
 public:
 	void init();
 

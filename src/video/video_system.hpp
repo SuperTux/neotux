@@ -23,6 +23,7 @@
 #include "math/size.hpp"
 #include "sdl/window.hpp"
 #include "video/painter.hpp"
+#include "luacxx/luacxx.hpp"
 //#include "video/sampler.hpp"
 //#include "video/texture_ptr.hpp"
 
@@ -35,6 +36,8 @@ class Viewport;
 
 class VideoSystem
 {
+public:
+	static constexpr const char* metatable = "VideoSystem";
 public:
 	enum Backend {
 		VIDEO_SDL,
@@ -59,13 +62,13 @@ public:
 		const std::string description;
 	};
 	static std::vector<Info> get_available_video_systems();
-	
+
 public:
 	VideoSystem() = default;
 	virtual ~VideoSystem() = default;
-	
+
 	void create_window(int flags);
-	
+
 	virtual Backend get_video_system() const = 0;
 
 	/** Return a human readable name of the current video system */
@@ -83,14 +86,18 @@ public:
 	virtual void set_title(const std::string& title) = 0;
 	virtual void set_icon(const SDL_Surface& icon) = 0;
 	//virtual SDLSurfacePtr make_screenshot() = 0;
-	
+
 	virtual void shutdown() = 0;
 
 	void do_take_screenshot();
 
+	void moo();
+
+	virtual void register_object(VideoSystem& that, lua::LuaState& state);
+
 public:
 	SDLWindow window;
-	
+
 	std::unique_ptr<Painter> m_painter;
 private:
 	VideoSystem(const VideoSystem&) = delete;
